@@ -21,7 +21,7 @@ def unisci_apostrofi(parole):
     """Whisper a volte spezza "l'offerta" in "l" + "'offerta": riunisce le due parti."""
     out = []
     for s, e, w in parole:
-        if out and (w.startswith("'") or out[-1][2].endswith("'")):
+        if out and (w.startswith("'") or (out[-1][2].endswith("'") and out[-1][2].lower() not in ("po'", "mo'", "be'", "di'", "fa'", "sta'", "va'", "da'"))):
             ps, pe, pw = out[-1]; out[-1] = (ps, e, pw + w)
         else: out.append((s, e, w))
     return out
