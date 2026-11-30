@@ -23,7 +23,11 @@ def rendi(fr, q, e, sc=3):
     M = cv2.getPerspectiveTransform(q, R); patch = cv2.warpPerspective(fr, M, (W, Hh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     g = cv2.cvtColor(patch, cv2.COLOR_BGR2GRAY).astype(np.int16); bg = cv2.medianBlur(patch, (max(3, Hh // 2) | 1)); gb = cv2.cvtColor(bg, cv2.COLOR_BGR2GRAY).astype(np.int16)
     scuro = (gb - g) > e.get("soglia", 18)
-    col = np.median(patch[scuro], axis=0) if scuro.sum() > 20 else np.array(e.get("colore", [40, 40, 40])[::-1], float)
+    if scuro.sum() > 20:
+        px = patch[scuro]; lum = px.mean(1); col = px[lum <= np.percentile(lum, 25)].mean(0)
+    else: col = np.array(e.get("colore", [40, 40, 40])[::-1], float)
+    # bordo esterno del riquadro escluso dalla maschera (niente cornici)
+    b = 2 * sc; scuro[:b] = False; scuro[-b:] = False; scuro[:, :b] = False; scuro[:, -b:] = False
     mk = cv2.dilate(scuro.astype(np.uint8) * 255, np.ones((3, 3), np.uint8), iterations=2 * sc)
     pul = cv2.inpaint(patch, mk, 5, cv2.INPAINT_TELEA)
     im = Image.fromarray(cv2.cvtColor(pul, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(im)
@@ -36,8 +40,9 @@ def rendi(fr, q, e, sc=3):
         d.text((x, i * lh + (lh - (bb[3] - bb[1])) / 2 - bb[1]), r, font=fn, fill=tuple(int(v) for v in col[::-1]))
     nuovo = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
     Mi = cv2.getPerspectiveTransform(R, q); h0, w0 = fr.shape[:2]
-    back = cv2.warpPerspective(nuovo, Mi, (w0, h0), flags=cv2.INTER_AREA)
-    m = np.zeros((h0, w0), np.float32); cv2.fillConvexPoly(m, np.int32(q), 1.0); m = cv2.GaussianBlur(m, (3, 3), 0)[..., None]
+    back = cv2.warpPerspective(nuovo, Mi, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mm = np.zeros((h0, w0), np.uint8); cv2.fillConvexPoly(mm, np.int32(q), 255); mm = cv2.erode(mm, np.ones((3, 3), np.uint8))
+    m = cv2.GaussianBlur(mm.astype(np.float32) / 255, (5, 5), 0)[..., None]
     return (fr * (1 - m) + back * m).astype(np.uint8)
 
 def main():
