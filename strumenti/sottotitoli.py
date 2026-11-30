@@ -30,9 +30,9 @@ def unisci_apostrofi(parole):
 def allinea_testo(testo, parole):
     """Parole dello script con i tempi delle parole di Whisper (allineamento per sequenza)."""
     import difflib
-    testo = re.sub(r"^\[.*?\]\s*$", "", testo, flags=re.M).replace("Rivàiv Dram", "Revive\u00a0Drum")
+    testo = re.sub(r"^\[.*?\]\s*$", "", testo, flags=re.M).replace("Rivàiv Dram", "Revive~Drum")
     sw = testo.split()
-    norm = lambda w: re.sub(r"[^a-z0-9àèéìòù]", "", w.lower().replace("rivàiv", "revive").replace("\u00a0drum", ""))
+    norm = lambda w: re.sub(r"[^a-z0-9àèéìòù]", "", w.lower().replace("rivàiv", "revive").replace("~drum", ""))
     a = [norm(w) for w in sw]; b = [norm(w[2]) for w in parole]
     tempi = [None] * len(sw)
     for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -66,7 +66,7 @@ def blocchi(parole):
     for k, c in enumerate(out):
         t = " ".join(x[2] for x in c)
         for a, b in CORREZIONI: t = re.sub(a, b, t, flags=re.I)
-        t = re.sub(r"[.,;:!]+$", "", t).strip()
+        t = re.sub(r"[.,;:!]+$", "", t).strip().replace("~", " ")
         for n in NOMI: t = re.sub(r"\b" + n.lower() + r"\b", n, t) if n != "Revive" else t
         t = t[0].lower() + t[1:] if t and t.split()[0].strip(",") not in NOMI else t
         inizio = c[0][0]; fine = out[k + 1][0][0] if k + 1 < len(out) else c[-1][1] + 0.3
