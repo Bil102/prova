@@ -9,7 +9,7 @@ def n(x):
     for a,b in (("à","a"),("ì","i"),("è","e"),("é","e"),("ò","o"),("ù","u")): x=x.replace(a,b)
     return re.sub(r"[^a-z ]"," ",x).split()
 def bad(f):
-    t=" ".join(s.text for s in m.transcribe(f,language="it")[0]); a=n(json.load(open(f[:-4]+".json"))["testo"]); b=n(t)
+    t=" ".join(s.text for s in m.transcribe(f,language="it")[0]); a=n(re.sub(r"\[[^\]]*\]","",json.load(open(f[:-4]+".json"))["testo"])); b=n(t)
     return [(op," ".join(a[i1:i2])," ".join(b[j1:j2])) for op,i1,i2,j1,j2 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes() if op!="equal" and (i2-i1)+(j2-j1)>2]
 for f in sorted(glob.glob(P+"/voce/*_narratore.mp3")):
     k=int(f.split("/")[-1][:2])

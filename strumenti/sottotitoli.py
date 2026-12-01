@@ -30,7 +30,7 @@ def unisci_apostrofi(parole):
 def allinea_testo(testo, parole):
     """Parole dello script con i tempi delle parole di Whisper (allineamento per sequenza)."""
     import difflib
-    testo = re.sub(r"^\[.*?\]\s*$", "", testo, flags=re.M).replace("Rivàiv Dram", "Revive~Drum")
+    testo = re.sub(r"\[[^\]\n]*\]", "", re.sub(r"^\[.*?\]\s*$", "", testo, flags=re.M)).replace("Rivàiv Dram", "Revive~Drum")
     sw = testo.split()
     norm = lambda w: re.sub(r"[^a-z0-9àèéìòù]", "", w.lower().replace("rivàiv", "revive").replace("~drum", ""))
     a = [norm(w) for w in sw]; b = [norm(w[2]) for w in parole]

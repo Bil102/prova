@@ -3,7 +3,7 @@ uso: python3 strumenti/confronta_voce_testo.py voce.mp3 script_it.txt"""
 import sys, re, difflib
 from faster_whisper import WhisperModel
 norm = lambda t: re.sub(r"[^a-zàèéìòù0-9 ]", " ", t.lower().replace("rivàiv dram", "revivedrum").replace("revive drum", "revivedrum").replace("cìclo","ciclo").replace("proteàsi","proteasi").replace("lipàsi","lipasi").replace("amilàsi","amilasi")).split()
-ref = norm(open(sys.argv[2]).read())
+ref = norm(re.sub(r"\[[^\]]*\]", "", open(sys.argv[2]).read()))
 seg, _ = WhisperModel("large-v3", compute_type="int8").transcribe(sys.argv[1], language="it", word_timestamps=True)
 W = [w for s in seg for w in s.words]; hyp = norm(" ".join(w.word for w in W))
 tw = []
