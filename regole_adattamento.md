@@ -95,7 +95,7 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   avanzato"). Niente claim impropri come "dermatologicamente testato".
 - **Rilettura finale:** prima di consegnare, cerca i calchi dall'inglese e correggili.
 - Parole ricercate da evitare (bocciate dall'utente): "attecchire" → "formarsi"; "via" nei titoli
-  grafici ("VIA L'ODORE…").
+  grafici ("VIA L'ODORE…"); "pulitore" (calco di "cleaner") → "pastiglia per lavatrice", "detergente".
 
 ## Formattazione per la voce
 - Paragrafi brevi, una frase (o una frase breve) per blocco, pensati per ElevenLabs.
