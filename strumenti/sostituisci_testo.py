@@ -76,7 +76,10 @@ def main():
         ok, fr = cap.read()
         if not ok: break
         kf, df = sift.detectAndCompute(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY), None)
-        good = [m for m, n2 in bf.knnMatch(dr, df, k=2) if m.distance < 0.75 * n2.distance]
+        if df is None or len(df) < 2:  # fotogramma senza dettagli (es. dissolvenza dal nero)
+            good = []
+        else:
+            good = [mm[0] for mm in bf.knnMatch(dr, df, k=2) if len(mm) == 2 and mm[0].distance < 0.75 * mm[1].distance]
         Hm = None
         if len(good) >= 12:
             Hm, _ = cv2.findHomography(np.float32([kr[m.queryIdx].pt for m in good]), np.float32([kf[m.trainIdx].pt for m in good]), cv2.RANSAC, 3.0)
