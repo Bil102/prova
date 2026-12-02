@@ -44,7 +44,8 @@ def toppa(ref, edits):
         righe = e["righe"]; tot = sum(r.get("dim", 20) * r.get("interlinea", 1.25) for r in righe)
         y = (h - tot) / 2 if e.get("valign", "center") == "center" else e.get("pad", 0)
         for r in righe:
-            fn = ImageFont.truetype(FONT.format(r.get("peso", 600)), int(r.get("dim", 20) * sc))
+            ff = os.path.join(os.path.dirname(FONT), "anton-latin-400-normal.woff") if r.get("font") == "anton" else FONT.format(r.get("peso", 600))
+            fn = ImageFont.truetype(ff, int(r.get("dim", 20) * sc))
             parti = r["testo"] if isinstance(r["testo"], list) else [[r["testo"], r.get("colore", [20, 20, 20])]]
             tw = sum(fn.getlength(p[0]) for p in parti); al = r.get("allinea", e.get("allinea", "left"))
             x = {"left": e.get("pad", 0) * sc, "center": (w * sc - tw) / 2, "right": w * sc - tw - e.get("pad", 0) * sc}[al]
