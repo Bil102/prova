@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risorse", "font", "montserrat-latin-600-normal.woff")
 MAXC = 40          # caratteri massimi per sottotitolo (su due righe)
-NOMI = {"Revive", "Luca", "Rosa", "Marco", "Lisa", "Giorgio", "Martina", "Daniele", "Daniela", "Paolo"}
+NOMI = {"Revive", "Luca", "Rosa", "Marco", "Lisa", "Giorgio", "Martina", "Daniele", "Daniela", "Paolo", "Rita", "Giulia", "Davide"}
 CORREZIONI = [(r"cìclo", "ciclo"), (r"bìo-?fìlm|bìofilm", "biofilm"), (r"proteàsi", "proteasi"), (r"lipàsi", "lipasi"), (r"amilàsi", "amilasi"), (r"(\d) ?\. ?(\d{3})", r"\1.\2"), (r"\bha maggior ragione\b", "a maggior ragione"), (r"\btoilettatrice\b", "toelettatrice"), (r"\bla milasi\b", "l'amilasi"), (r"\bl alipasi\b", "la lipasi"), (r"\bin credula\b", "incredula"), (r"\bri[vb][aà]iv\s*dr[ua]m\b", "Revive Drum"), (r"\brevive\s*drum\b", "Revive Drum"), (r"\brevivedrum\b", "Revive Drum")]
 
 
