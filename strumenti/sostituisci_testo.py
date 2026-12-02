@@ -92,6 +92,14 @@ def main():
         anello = (cv2.dilate((mk[..., 0] > 0.01).astype(np.uint8), np.ones((15, 15), np.uint8)) > 0) & (mk[..., 0] < 0.01)
         if anello.sum() > 50:
             k = (fr[anello].astype(np.float32).mean(0) + 1) / (rr[anello].mean(0) + 1); o = np.clip(o * k, 0, 255)
+        if s.get("occlusione"):
+            # dove il fotogramma non somiglia più al riferimento (un braccio, una mano davanti) la toppa non va
+            # oggetto scuro e grande sopra uno schermo chiaro: i tratti sottili delle lettere spariscono con l'apertura
+            g = cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY)
+            occ = (g < s.get("soglia_occlusione", 90)).astype(np.uint8)
+            kk = s.get("dim_occlusione", 11)
+            occ = cv2.dilate(cv2.morphologyEx(occ, cv2.MORPH_OPEN, np.ones((kk, kk), np.uint8)), np.ones((9, 9), np.uint8))
+            mk = mk * (1 - cv2.GaussianBlur(occ.astype(np.float32), (7, 7), 0)[..., None])
         p.stdin.write((fr * (1 - mk) + o * mk).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait(); print("ok", s["uscita"], len(frames), "fotogrammi")
 
