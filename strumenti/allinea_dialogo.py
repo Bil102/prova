@@ -85,7 +85,10 @@ def main():
             # se la battuta italiana riempie già tutto lo spazio, le frasi vanno una dopo l'altra (niente attese)
             stretto = d > spazio0 - 0.4
             for k, seg in enumerate(fr):
-                tk = en[min(len(en) - 1, round(k * len(en) / len(fr)))] if len(en) > 1 and not stretto else None
+                tk = None
+                if len(en) > 1 and not stretto:
+                    # con meno frasi italiane che inglesi: in ordine (la 2a italiana sulla 2a inglese), altrimenti in proporzione
+                    tk = en[k] if len(fr) <= len(en) else en[min(len(en) - 1, int(k * len(en) / len(fr)))]
                 st = max(tk if tk is not None else fine_loc + 0.08, fine_loc + 0.08, tempi[i] if k == 0 else 0)
                 a_ = int(st * SR); traccia[a_:a_ + len(seg)] += seg[:len(traccia) - a_]; fine_loc = st + len(seg) / SR
             fine_prec = fine_loc
