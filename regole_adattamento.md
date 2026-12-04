@@ -52,6 +52,8 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   ha, non si aggiunge. Es.: "Sul sito ne prendi una e la seconda è gratis, oppure due più due gratis. Ma
   l'offerta scade a mezzanotte." Prevale sulle indicazioni qui sotto (offerte "generiche"). Superata:
   3+1/4+2 con 60% di sconto.
+- **Black Friday → offerta di Natale:** ogni riferimento al Black Friday (o Cyber Monday) diventa l'offerta di
+  Natale ("Per Natale, sul sito…", "l'offerta di Natale"), anche nei titoli grafici.
 - **Via ogni cifra di prezzo** del prodotto ($9.99 a box, £119, "40% off", ecc.).
 - Eccezione: le cifre dentro un'esperienza personale restano, convertite in euro
   (es. "aveva speso 120€ in prodotti inutili", "prima di spendere 1.200 euro per una lavatrice nuova").
