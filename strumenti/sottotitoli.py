@@ -5,6 +5,7 @@ import sys, os, json, re, subprocess, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risorse", "font", "montserrat-latin-600-normal.woff")
+DEBOLI = set("il lo la i gli le l' un una uno di da del della dei degli delle dello nel nella nei negli nelle al alla ai agli alle dal dalla sul sulla a in con per tra fra e o ma che non se mi ti ci si".split())
 MAXC = 40          # caratteri massimi per sottotitolo (su due righe)
 NOMI = {"Revive", "Luca", "Rosa", "Marco", "Lisa", "Giorgio", "Martina", "Daniele", "Daniela", "Paolo", "Rita", "Giulia", "Davide", "Amazon", "Carla", "Sofia"}
 CORREZIONI = [(r"cìclo", "ciclo"), (r"bìo-?fìlm|bìofilm", "biofilm"), (r"proteàsi", "proteasi"), (r"lipàsi", "lipasi"), (r"amilàsi", "amilasi"), (r"(\d) ?\. ?(\d{3})", r"\1.\2"), (r"\bha maggior ragione\b", "a maggior ragione"), (r"\btoilettatrice\b", "toelettatrice"), (r"\bla milasi\b", "l'amilasi"), (r"\bl alipasi\b", "la lipasi"), (r"\bin credula\b", "incredula"), (r"\bri[vb][aà]iv\s*dr[ua]m\b", "Revive Drum"), (r"\brevive\s*drum\b", "Revive Drum"), (r"\brevivedrum\b", "Revive Drum"), (r"\bblek fr[aà]idai\b", "Black Friday"), (r"\bblack friday\b", "Black Friday")]
@@ -65,7 +66,10 @@ def blocchi(parole):
             coda += " " + x[2]
             if re.search(r"[.?!:]$", x[2]) or len(coda) > 16: break
         troppo_lungo = prossimo > MAXC and not (len(coda) <= 17 and len(testo) + len(coda) <= MAXC + 17)
-        if fine_frase or (pausa and len(testo) > 8) or troppo_lungo or (re.search(r",$", w) and len(testo) > 18):
+        if troppo_lungo and not (fine_frase or pausa) and len(cur) > 2 and w.lower() in DEBOLI:
+            # non chiudere il sottotitolo con un articolo o una preposizione: passa al successivo
+            out.append(cur[:-1]); cur = [cur[-1]]
+        elif fine_frase or (pausa and len(testo) > 8) or troppo_lungo or (re.search(r",$", w) and len(testo) > 18):
             out.append(cur); cur = []
     if cur: out.append(cur)
     res = []
