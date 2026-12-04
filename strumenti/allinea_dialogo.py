@@ -61,7 +61,7 @@ def main():
     for n_i, i in enumerate(vivi):
         f = blocchi[i]
         x = taglia(leggi(f)); d = len(x) / SR
-        prossimo = tempi[vivi[n_i + 1]] if n_i + 1 < len(vivi) else durata
+        prossimo = tempi[vivi[n_i + 1]] if n_i + 1 < len(vivi) else durata - 1.0  # l'ultima battuta finisce 1 s prima della fine
         spazio0 = prossimo - max(tempi[i], fine_prec + 0.1) - 0.15
         if d > spazio0 > 0.5:  # la battuta italiana non ci sta: la accelero un po' (max 1.25)
             x = atempo(x, min(d / spazio0, 1.25)); d = len(x) / SR
@@ -82,8 +82,10 @@ def main():
             for seg in fr:  # dissolvenza di 8 ms ai bordi: niente clic nei tagli
                 n_ = min(len(seg) // 2, int(0.008 * SR)); seg[:n_] *= np.linspace(0, 1, n_); seg[len(seg) - n_:] *= np.linspace(1, 0, n_)
             fine_loc = fine_prec
+            # se la battuta italiana riempie già tutto lo spazio, le frasi vanno una dopo l'altra (niente attese)
+            stretto = d > spazio0 - 0.4
             for k, seg in enumerate(fr):
-                tk = en[min(len(en) - 1, round(k * len(en) / len(fr)))] if len(en) > 1 else None
+                tk = en[min(len(en) - 1, round(k * len(en) / len(fr)))] if len(en) > 1 and not stretto else None
                 st = max(tk if tk is not None else fine_loc + 0.08, fine_loc + 0.08, tempi[i] if k == 0 else 0)
                 a_ = int(st * SR); traccia[a_:a_ + len(seg)] += seg[:len(traccia) - a_]; fine_loc = st + len(seg) / SR
             fine_prec = fine_loc
