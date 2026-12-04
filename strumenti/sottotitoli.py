@@ -1,6 +1,7 @@
 """Sottotitoli "stile TikTok" (riquadro bianco arrotondato, testo nero minuscolo) impressi nel video.
 I tempi vengono dalle parole di Whisper sulla voce del video (o su un file di parole già pronto).
-uso: python3 strumenti/sottotitoli.py video_in.mp4 video_out.mp4 [parole.json] [--testo script_it.txt] [--y 0.68] [--offset s]"""
+uso: python3 strumenti/sottotitoli.py video_in.mp4 video_out.mp4 [parole.json] [--testo script_it.txt] [--y 0.68] [--offset s] [--y-dopo SECONDI Y]
+--y-dopo: dai SECONDI in poi i sottotitoli vanno all'altezza Y (es. sotto il pulsante della CTA)"""
 import sys, os, json, re, subprocess, os, tempfile
 from PIL import Image, ImageDraw, ImageFont
 
@@ -106,6 +107,7 @@ def main():
     a = sys.argv[1:]; vin, vout = a[0], a[1]
     yrel = float(a[a.index("--y") + 1]) if "--y" in a else 0.68
     off = float(a[a.index("--offset") + 1]) if "--offset" in a else 0.0
+    t_dopo, y_dopo = (float(a[a.index("--y-dopo") + 1]), float(a[a.index("--y-dopo") + 2])) if "--y-dopo" in a else (1e9, yrel)
     pj = next((x for x in a[2:] if x.endswith(".json")), None)
     parole = [tuple(x) for x in json.load(open(pj))] if pj else parole_da_video(vin)
     if not pj: json.dump([list(map(lambda v: v if isinstance(v, str) else float(v), x)) for x in parole], open(vout + ".parole.json", "w"), ensure_ascii=False)
@@ -117,7 +119,7 @@ def main():
     subs = blocchi(parole)
     for k, (s, e, t) in enumerate(subs):
         p = os.path.join(tmp, f"{k:04d}.png"); w, h = png(t, W, p); ins += ["-i", p]
-        fc.append(f"[{prev}][{k+1}:v]overlay=x=(W-w)/2:y={int(H*yrel)}-h/2:enable='between(t,{s:.3f},{e:.3f})'[v{k}]"); prev = f"v{k}"
+        fc.append(f"[{prev}][{k+1}:v]overlay=x=(W-w)/2:y={int(H*(y_dopo if s >= t_dopo else yrel))}-h/2:enable='between(t,{s:.3f},{e:.3f})'[v{k}]"); prev = f"v{k}"
     script = os.path.join(tmp, "fc.txt"); open(script, "w").write(";".join(fc))
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", script, "-map", f"[{prev}]", "-map", "0:a?",
                     "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-c:a", "copy", vout], check=True)
