@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risorse", "font", "montserrat-latin-600-normal.woff")
 MAXC = 40          # caratteri massimi per sottotitolo (su due righe)
-NOMI = {"Revive", "Luca", "Rosa", "Marco", "Lisa", "Giorgio", "Martina", "Daniele", "Daniela", "Paolo", "Rita", "Giulia", "Davide", "Amazon", "Carla"}
+NOMI = {"Revive", "Luca", "Rosa", "Marco", "Lisa", "Giorgio", "Martina", "Daniele", "Daniela", "Paolo", "Rita", "Giulia", "Davide", "Amazon", "Carla", "Sofia"}
 CORREZIONI = [(r"cìclo", "ciclo"), (r"bìo-?fìlm|bìofilm", "biofilm"), (r"proteàsi", "proteasi"), (r"lipàsi", "lipasi"), (r"amilàsi", "amilasi"), (r"(\d) ?\. ?(\d{3})", r"\1.\2"), (r"\bha maggior ragione\b", "a maggior ragione"), (r"\btoilettatrice\b", "toelettatrice"), (r"\bla milasi\b", "l'amilasi"), (r"\bl alipasi\b", "la lipasi"), (r"\bin credula\b", "incredula"), (r"\bri[vb][aà]iv\s*dr[ua]m\b", "Revive Drum"), (r"\brevive\s*drum\b", "Revive Drum"), (r"\brevivedrum\b", "Revive Drum")]
 
 
@@ -56,10 +56,16 @@ def blocchi(parole):
     for i, (a, b, w) in enumerate(parole):
         cur.append((a, b, w))
         testo = " ".join(x[2] for x in cur)
-        fine_frase = re.search(r"[.?!:]$", w)
+        fine_frase = re.search(r"[.?!:][\"»]?$", w)
         pausa = i + 1 < len(parole) and parole[i + 1][0] - b > 0.35
         prossimo = len(testo) + 1 + (len(parole[i + 1][2]) if i + 1 < len(parole) else 0)
-        if fine_frase or (pausa and len(testo) > 8) or prossimo > MAXC or (re.search(r",$", w) and len(testo) > 18):
+        # coda della frase: se restano poche lettere non le lascio da sole in un sottotitolo
+        coda = ""
+        for x in parole[i + 1:]:
+            coda += " " + x[2]
+            if re.search(r"[.?!:]$", x[2]) or len(coda) > 14: break
+        troppo_lungo = prossimo > MAXC and not (len(coda) <= 12 and len(testo) + len(coda) <= MAXC + 12)
+        if fine_frase or (pausa and len(testo) > 8) or troppo_lungo or (re.search(r",$", w) and len(testo) > 18):
             out.append(cur); cur = []
     if cur: out.append(cur)
     res = []
