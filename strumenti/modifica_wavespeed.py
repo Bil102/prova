@@ -2,7 +2,7 @@
 per esempio sostituire le scatole del concorrente con il packaging Revive Drum. Tiene l'audio originale.
 La chiave API la inietta il proxy dell'ambiente su api.wavespeed.ai. Clip da 3 a 30 secondi.
 uso: python3 strumenti/modifica_wavespeed.py clip.mp4 uscita.mp4 "prompt (@Video1, @Image1…)" foto1.png [foto2.png …]
-     [--modello kwaivgi/kling-v4.0/video-edit] [--risoluzione 720p|1080p|4k]"""
+     [--modello kwaivgi/kling-v4.0/video-edit] [--risoluzione 720p|1080p|4k] [--durata 3-30]"""
 import sys, time, json, os, mimetypes, requests
 
 API = "https://api.wavespeed.ai/api/v3"
@@ -26,10 +26,11 @@ def opzione(a, nome, default):
 def main():
     a = sys.argv[1:]
     modello = opzione(a, "--modello", "kwaivgi/kling-v4.0/video-edit")
-    risoluzione = opzione(a, "--risoluzione", "720p")
+    risoluzione = opzione(a, "--risoluzione", "720p"); opzione(a, "--durata", None)
     vin, vout, prompt, foto = a[0], a[1], a[2], a[3:]
     corpo = {"prompt": prompt, "video": carica(vin), "images": [carica(f) for f in foto],
              "keep_original_sound": True, "resolution": risoluzione}
+    if "--durata" in sys.argv: corpo["duration"] = int(sys.argv[sys.argv.index("--durata") + 1])
     print("caricati: video +", len(foto), "foto", flush=True)
     r = requests.post(f"{API}/{modello}", headers={**H, "Content-Type": "application/json"}, json=corpo, timeout=120)
     if not r.ok: raise SystemExit(f"WaveSpeed {r.status_code}: {r.text[:500]}")
