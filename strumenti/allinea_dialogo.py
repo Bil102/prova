@@ -42,9 +42,11 @@ def main():
     P, anc, out = sys.argv[1:4]
     parole = json.load(open(P + "/parole_en.json")); ancore = json.load(open(anc)); durata = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", P + "/originale.mp4"], capture_output=True, text=True).stdout)
     norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
-    pw = [norm(w[2]) for w in parole]; tempi = []; da = 0
+    pw = [norm(w[2]) for w in parole]; tempi = []; da = 0; fisse = {}
     for a in ancore:
         if a == "SALTA": tempi.append(None); continue
+        if isinstance(a, list):  # tempi espliciti, uno per frase italiana della battuta
+            fisse[len(tempi)] = [float(v) for v in a]; tempi.append(float(a[0])); continue
         if isinstance(a, (int, float)): tempi.append(float(a)); continue
         q = norm(a).split()
         for k in range(da, len(pw)):
@@ -76,19 +78,20 @@ def main():
             seg = np.abs(x[int(a_ * SR):int(b_ * SR)]); w_ = 220
             en_ = np.convolve(seg, np.ones(w_) / w_, "same"); return a_ + int(np.argmin(en_)) / SR
         cuts = [0.0] + [punto_quieto(ws[k].end, ws[k + 1].start) for k in range(len(ws) - 1) if re.search(r"[.?!]$", ws[k].word.strip())]
-        en = [t for t in frasi_en if tempi[i] - 0.05 <= t < prossimo - 0.05] or [tempi[i]]
+        en = fisse.get(i) or [t for t in frasi_en if tempi[i] - 0.05 <= t < prossimo - 0.05] or [tempi[i]]
         if len(cuts) > 1:
             fr = [x[int(cuts[k] * SR):int((cuts[k + 1] if k + 1 < len(cuts) else d) * SR)].copy() for k in range(len(cuts))]
             for seg in fr:  # dissolvenza di 8 ms ai bordi: niente clic nei tagli
                 n_ = min(len(seg) // 2, int(0.008 * SR)); seg[:n_] *= np.linspace(0, 1, n_); seg[len(seg) - n_:] *= np.linspace(1, 0, n_)
             fine_loc = fine_prec
             # se la battuta italiana riempie già tutto lo spazio, le frasi vanno una dopo l'altra (niente attese)
-            stretto = d > spazio0 - 0.4
+            stretto = d > spazio0 - 0.4 and i not in fisse
+            if i in fisse and len(fisse[i]) != len(fr): print(f"  ATTENZIONE blocco {i+1}: {len(fr)} frasi italiane, {len(fisse[i])} tempi")
             for k, seg in enumerate(fr):
                 tk = None
                 if len(en) > 1 and not stretto:
                     # con meno frasi italiane che inglesi: in ordine (la 2a italiana sulla 2a inglese), altrimenti in proporzione
-                    tk = en[k] if len(fr) <= len(en) else en[min(len(en) - 1, int(k * len(en) / len(fr)))]
+                    tk = en[k] if len(fr) <= len(en) or i in fisse and k < len(en) else en[min(len(en) - 1, int(k * len(en) / len(fr)))]
                 st = max(tk if tk is not None else fine_loc + 0.08, fine_loc + 0.08, tempi[i] if k == 0 else 0)
                 a_ = int(st * SR); traccia[a_:a_ + len(seg)] += seg[:len(traccia) - a_]; fine_loc = st + len(seg) / SR
             fine_prec = fine_loc
