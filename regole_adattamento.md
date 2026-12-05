@@ -73,6 +73,9 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
 ## Luoghi, valute, usanze
 - Città/regioni straniere (Londra, Florida, Jacksonville…) → **Milano**, oppure
   "una piccola azienda italiana" quando il luogo indica la sede dell'azienda.
+  **Ma se il video mostra chiaramente un posto non italiano** (palme, case americane, strade USA),
+  non nominare nessuna città: togli il riferimento ("Riparo lavatrici con il mio furgone da 22 anni",
+  non "…a Milano…"). Caso R15 W8: corretto dall'utente.
 - Catene di negozi e marketplace USA/UK → equivalenti o riferimenti generici italiani
   (Amazon resta Amazon).
 - Valute → euro. Feste e usanze → equivalente italiano (Boxing Day → Santo Stefano).
