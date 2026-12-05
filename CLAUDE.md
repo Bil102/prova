@@ -40,6 +40,10 @@ crea il banner con `localizza.py titolo <progetto> "RIGA 1" "RIGA 2"` → `banne
 Senza titolo nell'originale il banner usa lo stile predefinito approvato. Consegna all'utente
 solo il PNG del banner, non il video con il titolo sovrapposto.
 
+**WaveSpeed solo quando serve davvero** (sostituzione scatole, scene complesse, B-roll nuovi): le piccole modifiche
+(una parola da tradurre, un'etichetta, un numero) si fanno in locale con PIL/OpenCV/ffmpeg (inpaint + testo
+ridisegnato seguendo il movimento), per non consumare crediti.
+
 Accelerazione della voce: l'utente vuole **mp3cut.net**, non ElevenLabs né Rubber Band ("voce
 sdoppiata"). Ordine: voce a velocità 1.0 → pause tagliate (step `voce`) → fattore = durata voce /
 durata del video accelerato dall'utente → `node strumenti/mp3cut_velocizza.js in.mp3 FATTORE out.mp3`.
