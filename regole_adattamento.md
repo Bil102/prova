@@ -24,18 +24,22 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   CANE BAGNATO?" → "IL BUCATO PUZZA ANCHE APPENA LAVATO?"), salvo storie dove l'animale è il gancio.
 
 ## Nome prodotto
+- **Il prodotto sono "capsule", non "pastiglie"** (dal 5/12/2026: la scatola italiana dice "CAPSULE PULISCI
+  LAVATRICE – Igienizzazione Profonda"). "Tablets/tabs/pods" del nostro prodotto → "capsule Rivàiv Dram",
+  "una capsula nel cestello vuoto". I prodotti dei concorrenti restano "pastiglie" ("la pastiglia del
+  supermercato"). Negli esempi più sotto, scritti prima, leggi "capsule" dove c'è "pastiglie Rivàiv Dram".
 - Il prodotto si scrive sempre **Rivàiv Dram** (con l'accento), perché la voce italiana di
   ElevenLabs lo pronunci all'inglese ("ri-VAIV"). Mai "ReviveDrum" nel testo per la voce.
 - Qualunque nome del prodotto nell'originale (Uproot, Uproot Clean, Prime Drum, PrimeDrum, ecc.)
   diventa Rivàiv Dram, senza segnalarlo né chiederlo: è il brand per cui si fanno tutti i video.
 - Si sostituisce l'**intera dicitura**, non solo il nome: varianti e descrittori attaccati
   spariscono. "Uproot Clean Pro Machine" → "Rivàiv Dram" (non "Rivàiv Dram Pro"). Poi si adatta
-  la frase perché suoni naturale (es. "le pastiglie Rivàiv Dram").
+  la frase perché suoni naturale (es. "le capsule Rivàiv Dram").
 - **Niente varianti** come "Pro" o "Ultra" (aggiunte per errore più volte), salvo richiesta.
 - **Niente riferimenti ad altri prodotti o servizi dell'azienda** ("made by the company behind those
   famous pet hair removal tools" ecc.): la frase si toglie, si lascia solo "una piccola azienda italiana".
   Vale anche quando un intero video presenta un altro prodotto (kit con fogli detersivo/asciugatrice,
-  "Laundry Cycle Pro", ecc.): **non chiedere**, riscrivi il video intorno alle sole pastiglie Rivàiv Dram
+  "Laundry Cycle Pro", ecc.): **non chiedere**, riscrivi il video intorno alle sole capsule Rivàiv Dram
   mantenendo struttura, tono e personaggio.
 - Se serve un segnaposto provvisorio, dillo; non usare "X" senza segnalarlo.
 
@@ -185,7 +189,7 @@ Storico completo (23 video, proposte e scelte): `riferimenti/titoli_grafici_stor
 | DIY hacks | rimedi fai-da-te |
 | shelf cleaners | detergenti da scaffale |
 | supermarket tablet (Calgon, Afresh…) | la pastiglia del supermercato |
-| tablet | pastiglia |
+| tablet (nostro prodotto) | capsula (concorrenti: pastiglia) |
 | laundromat | lavanderia a gettoni |
 | repairman | il tecnico |
 | blacklight test | il test con la luce ultravioletta |
