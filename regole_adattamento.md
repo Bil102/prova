@@ -62,7 +62,9 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
 - Eccezione: le cifre dentro un'esperienza personale restano, convertite in euro
   (es. "aveva speso 120€ in prodotti inutili", "prima di spendere 1.200 euro per una lavatrice nuova").
 - **Le offerte restano** e si traducono fedelmente: compra X, prendine Y gratis; spedizione
-  gratuita/inclusa; regalo a sorpresa; garanzia soddisfatti o rimborsati (con i giorni).
+  gratuita/inclusa; regalo a sorpresa; garanzia soddisfatti o rimborsati.
+- **Garanzia: sempre 60 giorni** (dal 9/12/2026), anche se l'originale dice 30 ("30-day money-back
+  guarantee" → "garanzia soddisfatti o rimborsati di 60 giorni"). Vale anche per grafiche e CTA.
 - Se l'utente detta la formula esatta dell'offerta, usa quella parola per parola
   (es. "4 al prezzo normale, altre due gratis, spedizione inclusa più regali").
 
