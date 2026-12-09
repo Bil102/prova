@@ -114,7 +114,8 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
 - **Accento grafico sulle parole che ElevenLabs sbaglia**: termini tecnici o poco comuni con
   accento non ovvio si scrivono con l'accento sulla sillaba tonica, come per Rivàiv Dram.
   Già verificati: proteàsi, lipàsi, amilàsi (ElevenLabs le leggeva con l'accento errato).
-  Segnalate dall'utente: "ciclo" (voce idraulico AoQcy…, eleven_v4) → scrivere "cìclo".
+  Segnalate dall'utente: "ciclo" (voce idraulico AoQcy…, eleven_v4) → scrivere "cìclo"; ma in R19 W12
+  "un cìclo a caldo" è uscito "siclo": se succede, riformulare ("un lavaggio a caldo").
   Eccezione per la voce narratore uomo GRjgv3Z8Gg3RY82Qo6FW: amilasi, proteasi, lipasi **senza** accento
   (con l'accento le pronuncia male; scelto dall'utente dopo prova a confronto).
   Quando l'utente segnala una pronuncia sbagliata, aggiungi la parola a questo elenco.
