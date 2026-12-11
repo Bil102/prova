@@ -118,6 +118,8 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   "un cìclo a caldo" è uscito "siclo": se succede, riformulare ("un lavaggio a caldo").
   Eccezione per la voce narratore uomo GRjgv3Z8Gg3RY82Qo6FW: amilasi, proteasi, lipasi **senza** accento
   (con l'accento le pronuncia male; scelto dall'utente dopo prova a confronto).
+  Voce idraulico AoQcy…: gli enzimi con gli articoli e senza accenti, "l'amilasi, la proteasi e la lipasi"
+  (con "Amilàsi, proteàsi, lipàsi" in elenco le pronunciava male; scelto dall'utente a confronto, R05 W9).
   "biofilm" si scrive **senza accento**: con "bìofilm" la voce idraulico AoQcy… calca troppo la "b"
   (R27 W9, segnalato dall'utente).
   Quando l'utente segnala una pronuncia sbagliata, aggiungi la parola a questo elenco.
