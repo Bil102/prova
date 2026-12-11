@@ -48,6 +48,7 @@ Accelerazione della voce: l'utente vuole **mp3cut.net**, non ElevenLabs né Rubb
 sdoppiata"). Ordine: voce a velocità 1.0 → pause tagliate (step `voce`) → fattore = durata voce /
 durata del video accelerato dall'utente → `node strumenti/mp3cut_velocizza.js in.mp3 FATTORE out.mp3`.
 Il video lo accelera l'utente con il suo programma: non accelerarlo.
+Quando l'utente dà la durata del video, consegna **solo** la voce accelerata (non anche quella a velocità 1.0).
 
 ## Voci ElevenLabs fisse
 - **Tecnico / idraulico** (il personaggio che ripara lavatrici e spiega l'accumulo): `AoQcyQ0uBn3qwl32V08U`.
