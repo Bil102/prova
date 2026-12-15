@@ -122,6 +122,9 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   (con "Amilàsi, proteàsi, lipàsi" in elenco le pronunciava male; scelto dall'utente a confronto, R05 W9).
   "biofilm" si scrive **senza accento**: con "bìofilm" la voce idraulico AoQcy… calca troppo la "b"
   (R27 W9, segnalato dall'utente).
+  Narratrice gfKKsLN1k0oYYN9n2dXX (eleven_v4): "tutto" a fine frase esce "tuto" (R15 W9, 0:23). Meglio
+  "tutto quanto" o "tutto" a metà frase; le doppie si controllano misurando la chiusura della consonante
+  (doppia giusta circa 120-160 ms a velocità 1.0, sbagliata 55-85 ms).
   Quando l'utente segnala una pronuncia sbagliata, aggiungi la parola a questo elenco.
 - Se ci sono più speaker, ogni blocco di battute inizia con una riga `[NomeSpeaker]` da sola
   (convenzione letta da `localizza.py voce`). Con un solo narratore non servono intestazioni.
