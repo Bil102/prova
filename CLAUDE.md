@@ -53,8 +53,8 @@ Quando l'utente dà la durata del video, consegna **solo** la voce accelerata (n
 ## Voci ElevenLabs fisse
 - **Tecnico / idraulico** (il personaggio che ripara lavatrici e spiega l'accumulo): `AoQcyQ0uBn3qwl32V08U`.
 - Narratrice femminile: `gfKKsLN1k0oYYN9n2dXX`, **modello eleven_v4** (con multilingual_v2 e v3 sbaglia le doppie: "gato", "omagio"). Se una doppia resta sbagliata, sostituire la parola (es. "gatto" → "micio").
-- Narratore uomo usato di recente (tecnici W4/W5): `GRjgv3Z8Gg3RY82Qo6FW` (enzimi: meglio non nominarli uno per uno).
-- **Voci da NON usare più** (bocciate dall'utente): `1rizDTVuzexhIfbT7aqj`, `litDcG1avVppv4R90BLu`, `201hPjDVu4Q5DUV7tMQJ`.
+- **Voci da NON usare più** (bocciate dall'utente): `1rizDTVuzexhIfbT7aqj`, `litDcG1avVppv4R90BLu`, `201hPjDVu4Q5DUV7tMQJ`, `GRjgv3Z8Gg3RY82Qo6FW` (narratore uomo dei tecnici W4/W5 e di R12BF W9, bocciato il 17/12/2026).
+- Per un narratore uomo nuovo: chiedere all'utente quale voce usare.
 
 ## Editing grafico del video pulito — SEMPRE valido
 Quando l'utente fornisce il video pulito (senza sottotitoli), oltre a quanto chiede esplicitamente:
