@@ -6,7 +6,7 @@ e l'altro l'utente può intervenire a mano sui file del progetto.
 
 **Pulizia sottotitoli: solo quando l'utente lo chiede**, con `python3 strumenti/pulisci_wavespeed.py in.mp4 pulito.mp4` (WaveSpeed video-watermark-remover, ~0,01 $/s, chiave iniettata dal proxy su api.wavespeed.ai; max 10 min a video). Il modello toglie anche altre scritte nell'inquadratura (etichette, adesivi): segnalarlo. Prima l'utente puliva da sé con Vmake/WaveSpeed. **Se serve un video pulito, chiederlo prima all'utente** (lo pulisce lui a mano con Vmake; **mai usare Vmake via API**, ne esaurisce i crediti — quindi non lanciare `localizza.py pulisci` con metodo "vmake"): WaveSpeed costa, va usato il meno possibile (R06 W9: lanciato senza chiedere, l'utente l'ha segnalato).
 
-**Ordine dei video (dal 18/12/2026, W10):** si lavorano in ordine crescente di numero, R01 → R25 (es. W10: R04, R09, R14, R18, R27, R28).
+**Ordine dei video (dal 18/12/2026, W11):** si lavorano in ordine crescente di numero, R01 → R25 (es. W11: R01, R07, R08, R19).
 
 Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trascrizione,
 adattamento, voce); montaggio, B-roll, musica ed export li fa l'utente in CapCut. Non lanciare
