@@ -156,12 +156,15 @@ def esegui(p: Progetto, solo: int | None = None, forza: bool = False, verbose: b
 
 
 def _parole(src: Path) -> list[tuple[float, float]]:
-    """Inizio e fine di ogni parola (faster-whisper, modello piccolo: servono solo i confini)."""
+    """Inizio e fine delle parole con una doppia (faster-whisper, modello piccolo: bastano i confini)."""
     try:
         from faster_whisper import WhisperModel
         m = WhisperModel("small", compute_type="int8")
         seg, _ = m.transcribe(str(src), language="it", word_timestamps=True)
-        return [(w.start, w.end) for s in seg for w in (s.words or [])]
+        # solo le parole con una doppia "a chiusura" (tt, pp, cc, bb, dd, gg, zz, cq): il silenzio dentro
+        # la parola è la consonante. Le altre parole non si proteggono, così le pause vere si tagliano.
+        return [(w.start, w.end) for s in seg for w in (s.words or [])
+                if re.search(r"([bcdgptz])\1|cq", w.word.lower())]
     except Exception as e:  # senza trascrizione resta la protezione per durata (min_pausa)
         print(f"  (confini delle parole non disponibili: {e})")
         return []
