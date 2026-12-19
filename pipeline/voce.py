@@ -157,18 +157,21 @@ def esegui(p: Progetto, solo: int | None = None, forza: bool = False, verbose: b
 
 def compatta_pause(src: Path, out: Path, soglia_db: float = -40, max_pausa: float = 0.12,
                    verbose: bool = False, pausa_fine_frase: float = 0.0,
-                   soglia_fine_frase: float = 0.3) -> tuple[int, float]:
+                   soglia_fine_frase: float = 0.3, min_pausa: float = 0.25) -> tuple[int, float]:
     """Accorcia a `max_pausa` secondi ogni pausa più lunga (come il taglio a mano delle pause).
 
     Le pause che nell'audio originale durano almeno `soglia_fine_frase` sono fine frase (ElevenLabs
     si ferma di più sul punto che sulla virgola): queste scendono solo a `pausa_fine_frase`, così
     tra una frase e l'altra resta il respiro necessario per capire.
 
+    Si toccano solo i silenzi lunghi almeno `min_pausa`: quelli più corti sono spesso la chiusura
+    di una doppia (la "tt" di "tutto" dura 120-160 ms) e accorciarli fa dire "tuto" (R01 W11).
+
     Restituisce (pause accorciate, secondi tolti)."""
     import subprocess
 
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af",
-                        f"silencedetect=n={soglia_db}dB:d={max_pausa}", "-f", "null", "-"],
+                        f"silencedetect=n={soglia_db}dB:d={max(max_pausa, min_pausa)}", "-f", "null", "-"],
                        capture_output=True, text=True)
     inizi = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
     fini = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]

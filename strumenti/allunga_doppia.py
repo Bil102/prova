@@ -20,7 +20,7 @@ def main():
     seg, _ = m.transcribe(wav, language='it', word_timestamps=True)
     cerca = a.parola.lower().strip('.,!?')
     trovate = [(w.start, w.end, w.word) for s in seg for w in s.words
-               if w.word.lower().strip(' .,!?"\'') .startswith(cerca[:-3]) ]
+               if w.word.lower().strip(' .,!?"\'')  == cerca]
     if not trovate: sys.exit(f'"{a.parola}" non trovata')
     if not a.tutte: trovate = trovate[:1]
     tagli = []

@@ -125,9 +125,11 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   Narratrice gfKKsLN1k0oYYN9n2dXX (eleven_v4): "tutto" a fine frase esce "tuto" (R15 W9, 0:23). Meglio
   "tutto quanto" o "tutto" a metà frase; le doppie si controllano misurando la chiusura della consonante
   (doppia giusta circa 120-160 ms a velocità 1.0, sbagliata 55-85 ms).
-  "bagnetto" (narratrice gfKK…, R01 W11) è uscito "bagneto". **Non cambiare la parola** ("invece di cambiare
-  sempre non riesci a sistemare?"): rigenera e misura la chiusura, oppure allungala nell'audio con
-  `python3 strumenti/allunga_doppia.py voiceover_it.mp3 PAROLA` (porta la chiusura a ~130 ms).
+  **Doppie "scempie" (tuto, bagneto): la causa era il taglio delle pause** (R01 W11, 19/12/2026), non
+  ElevenLabs: il grezzo era giusto, lo step `voce` accorciava anche la chiusura della doppia (~130 ms di
+  silenzio dentro la parola). Ora si tagliano solo i silenzi ≥ 0,25 s. Se l'utente segnala una doppia,
+  prima confronta con `voce/voiceover_grezza.mp3`; **non cambiare la parola**. Per allungarne una a mano:
+  `python3 strumenti/allunga_doppia.py voiceover_it.mp3 PAROLA`.
   Quando l'utente segnala una pronuncia sbagliata, aggiungi la parola a questo elenco.
 - Se ci sono più speaker, ogni blocco di battute inizia con una riga `[NomeSpeaker]` da sola
   (convenzione letta da `localizza.py voce`). Con un solo narratore non servono intestazioni.
