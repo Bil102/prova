@@ -155,9 +155,22 @@ def esegui(p: Progetto, solo: int | None = None, forza: bool = False, verbose: b
     print(f"✓ {finale} ({ff.durata(finale):.1f}s, {len(parti)} blocchi)")
 
 
+def _parole(src: Path) -> list[tuple[float, float]]:
+    """Inizio e fine di ogni parola (faster-whisper, modello piccolo: servono solo i confini)."""
+    try:
+        from faster_whisper import WhisperModel
+        m = WhisperModel("small", compute_type="int8")
+        seg, _ = m.transcribe(str(src), language="it", word_timestamps=True)
+        return [(w.start, w.end) for s in seg for w in (s.words or [])]
+    except Exception as e:  # senza trascrizione resta la protezione per durata (min_pausa)
+        print(f"  (confini delle parole non disponibili: {e})")
+        return []
+
+
 def compatta_pause(src: Path, out: Path, soglia_db: float = -40, max_pausa: float = 0.12,
                    verbose: bool = False, pausa_fine_frase: float = 0.0,
-                   soglia_fine_frase: float = 0.3, min_pausa: float = 0.25) -> tuple[int, float]:
+                   soglia_fine_frase: float = 0.3, min_pausa: float = 0.25,
+                   proteggi_parole: bool = True) -> tuple[int, float]:
     """Accorcia a `max_pausa` secondi ogni pausa più lunga (come il taglio a mano delle pause).
 
     Le pause che nell'audio originale durano almeno `soglia_fine_frase` sono fine frase (ElevenLabs
@@ -175,8 +188,12 @@ def compatta_pause(src: Path, out: Path, soglia_db: float = -40, max_pausa: floa
                        capture_output=True, text=True)
     inizi = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r.stderr)]
     fini = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r.stderr)]
+    parole = _parole(src) if proteggi_parole else []
     tagli = []
     for a, b in zip(inizi, fini):
+        # mai tagliare dentro una parola: il silenzio della doppia ("tutto", "sotto") non è una pausa
+        if any(s0 + 0.02 < b and a < s1 - 0.02 for s0, s1 in parole):
+            continue
         resta = max(pausa_fine_frase, max_pausa) if b - a >= soglia_fine_frase else max_pausa
         if b - a > resta:
             # due terzi della pausa restano dopo la fine della frase (la coda delle parole
