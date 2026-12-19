@@ -194,8 +194,12 @@ def compatta_pause(src: Path, out: Path, soglia_db: float = -40, max_pausa: floa
     parole = _parole(src) if proteggi_parole else []
     tagli = []
     for a, b in zip(inizi, fini):
-        # mai tagliare dentro una parola: il silenzio della doppia ("tutto", "sotto") non è una pausa
+        # silenzio dentro una parola con doppia ("so——tto"): è la chiusura della consonante, non una
+        # pausa. Si porta a una chiusura naturale (~140 ms) tagliando al centro, senza toglierla.
         if any(s0 + 0.02 < b and a < s1 - 0.02 for s0, s1 in parole):
+            if b - a > 0.14:
+                m = (a + b) / 2
+                tagli.append((m - (b - a - 0.14) / 2, m + (b - a - 0.14) / 2))
             continue
         resta = max(pausa_fine_frase, max_pausa) if b - a >= soglia_fine_frase else max_pausa
         if b - a > resta:
