@@ -172,7 +172,7 @@ def _parole(src: Path) -> list[tuple[float, float]]:
 
 def compatta_pause(src: Path, out: Path, soglia_db: float = -40, max_pausa: float = 0.12,
                    verbose: bool = False, pausa_fine_frase: float = 0.0,
-                   soglia_fine_frase: float = 0.3, min_pausa: float = 0.25,
+                   soglia_fine_frase: float = 0.3, min_pausa: float = 0.12,
                    proteggi_parole: bool = True) -> tuple[int, float]:
     """Accorcia a `max_pausa` secondi ogni pausa più lunga (come il taglio a mano delle pause).
 
