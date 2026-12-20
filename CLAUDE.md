@@ -8,6 +8,8 @@ e l'altro l'utente può intervenire a mano sui file del progetto.
 
 **Ordine dei video (dal 18/12/2026, W11):** si lavorano in ordine crescente di numero, R01 → R25 (es. W11: R01, R07, R08, R19).
 
+**Preparare in anticipo i video successivi** (20/12/2026, l'utente l'aveva già chiesto): appena arriva una cartella, scaricare e trascrivere subito **tutti** i video (e bozza dell'adattamento), mentre si lavora sul primo; non aspettare di arrivarci.
+
 Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trascrizione,
 adattamento, voce); montaggio, B-roll, musica ed export li fa l'utente in CapCut. Non lanciare
 `monta`/`musica`/`esporta` salvo richiesta esplicita.
