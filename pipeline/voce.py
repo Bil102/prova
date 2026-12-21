@@ -89,7 +89,7 @@ def esegui(p: Progetto, solo: int | None = None, forza: bool = False, verbose: b
 
     key = richiedi_env("ELEVENLABS_API_KEY")
     corpo_base = {
-        "model_id": cfg.get("modello", "eleven_multilingual_v2"),
+        "model_id": cfg.get("modello", "eleven_v4"),
         "voice_settings": {
             "stability": cfg.get("stability", 0.5),
             "similarity_boost": cfg.get("similarity_boost", 0.75),
