@@ -107,10 +107,14 @@ def esegui(p: Progetto, solo: int | None = None, forza: bool = False, verbose: b
     for i, b in enumerate(blocchi, 1):
         out = cartella / f"{i:02d}_{_slug(b.speaker)}.mp3"
         parti.append(out)
-        corpo = {**corpo_base, "text": b.testo,
+        # Le righe vuote dello script servono alla lettura: inviate così, ElevenLabs legge ogni
+        # frase come a sé (intonazione che riparte, frasi "scollegate"). Si uniscono in un
+        # testo continuo, salvo `unisci_frasi = false` in [voce].
+        tx = (lambda t: re.sub(r"\s*\n\s*", " ", t)) if cfg.get("unisci_frasi", True) else (lambda t: t)
+        corpo = {**corpo_base, "text": tx(b.testo),
                  # contesto per intonazione continua tra blocchi adiacenti
-                 "previous_text": blocchi[i - 2].testo[-300:] if i > 1 else None,
-                 "next_text": blocchi[i].testo[:300] if i < len(blocchi) else None}
+                 "previous_text": tx(blocchi[i - 2].testo)[-300:] if i > 1 else None,
+                 "next_text": tx(blocchi[i].testo)[:300] if i < len(blocchi) else None}
         if corpo_base.get("model_id") == "eleven_v3":  # v3 non accetta il contesto tra blocchi
             corpo.pop("previous_text", None); corpo.pop("next_text", None)
         corpo = {k: v for k, v in corpo.items() if v is not None}
