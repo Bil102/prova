@@ -152,6 +152,11 @@ Storico completo (23 video, proposte e scelte): `riferimenti/titoli_grafici_stor
 
 **Criteri**
 - Maiuscolo, 3-5 proposte con angolazioni diverse, una preferita motivata.
+- **Stesso livello di consapevolezza dell'hook verbale** (unaware / problem aware / solution aware /
+  product aware). Se l'hook non nomina il problema ed è pura curiosità ("Guarda cosa è uscito dalla
+  lavatrice di questa signora" = unaware), anche il titolo resta su curiosità ("GUARDA COSA È USCITO DA
+  QUESTA LAVATRICE"), senza nominare la puzza; se l'hook nomina il problema, il titolo può nominarlo.
+  Errore in R08 W11: hook unaware, titolo problem aware ("IL TUO BUCATO PUZZA?…"), segnalato dall'utente.
 - Riprendono l'**hook** (i primi secondi), mai il body. L'utente spesso precisa dove finisce
   l'hook ("dopo il body è il solito"): in quel caso basarsi solo su quella parte.
 - Lunghezza: fino a ~10 parole, impaginabili **su due righe**. Spesso in due parti separate da
