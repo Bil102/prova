@@ -130,6 +130,8 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   silenzio dentro la parola). Ora si tagliano solo i silenzi ≥ 0,25 s. Se l'utente segnala una doppia,
   prima confronta con `voce/voiceover_grezza.mp3`; **non cambiare la parola**. Per allungarne una a mano:
   `python3 strumenti/allunga_doppia.py voiceover_it.mp3 PAROLA`.
+  "capsule Rivàiv Dram" attaccati: la voce può leggere anche "capsule" all'inglese (US R16 Cartella B, voce
+  idraulico). Staccarli: "Sono delle capsule, si chiamano Rivàiv Dram."
   Quando l'utente segnala una pronuncia sbagliata, aggiungi la parola a questo elenco.
 - Se ci sono più speaker, ogni blocco di battute inizia con una riga `[NomeSpeaker]` da sola
   (convenzione letta da `localizza.py voce`). Con un solo narratore non servono intestazioni.
