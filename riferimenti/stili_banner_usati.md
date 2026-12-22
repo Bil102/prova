@@ -12,6 +12,7 @@ Fa eccezione il video con un titolo nell'originale: lì si rifà lo stile dell'o
 | R19 W11 | due fasce oblique a tutta larghezza, nera (parola gialla) e bianca (parola rossa), Anton |
 | GB R01 Cartella B | stile dell'originale: box bianco sentence case + box rosso "PERFETTAMENTE" |
 | US R04 Cartella B | senza box: Anton bianco con contorno nero e ombra, "AMAZON" giallo |
+| GB R04 Cartella B | stile dell'originale: bolla "Risposta al commento" TikTok (gio.Costanza63, foto fornita) |
 
 Idee non ancora usate: citazione tra virgolette in box colorato; testo con sottolineatura a pennarello;
 etichetta tipo sticker con bordo irregolare; numero grande in evidenza; box scuro semitrasparente con
