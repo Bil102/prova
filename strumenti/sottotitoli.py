@@ -1,6 +1,6 @@
 """Sottotitoli "stile TikTok" (riquadro bianco arrotondato, testo nero minuscolo) impressi nel video.
 I tempi vengono dalle parole di Whisper sulla voce del video (o su un file di parole già pronto).
-uso: python3 strumenti/sottotitoli.py video_in.mp4 video_out.mp4 [parole.json] [--testo script_it.txt] [--y 0.68] [--offset s] [--y-dopo SECONDI Y] [--y-tra DA A Y ...]
+uso: python3 strumenti/sottotitoli.py video_in.mp4 video_out.mp4 [parole.json] [--testo script_it.txt] [--y 0.68] [--offset s] [--y-dopo SECONDI Y] [--y-tra DA A Y ...] [--stile-tra DA A FONDO TESTO ...]
 --y-dopo: dai SECONDI in poi i sottotitoli vanno all'altezza Y (es. sotto il pulsante della CTA)
 --y-tra (ripetibile): i sottotitoli che si sovrappongono all'intervallo DA-A (secondi) vanno all'altezza Y
   (es. per non coprire una scheda o una scritta in basso)"""
@@ -88,7 +88,7 @@ def blocchi(parole):
     return res
 
 
-def png(testo, W, path):
+def png(testo, W, path, fondo=(255, 255, 255, 255), col=(15, 15, 15)):
     fn = ImageFont.truetype(FONT, int(W * 0.05)); maxw = W * 0.70
     righe, cur = [], ""
     for p in testo.split():
@@ -99,9 +99,9 @@ def png(testo, W, path):
     lh = int(fn.size * 1.22); pad = int(fn.size * 0.55); bb = fn.getbbox("Ag")
     w = max(fn.getlength(r) for r in righe) + 2 * pad; h = lh * len(righe) + pad * 1.2
     im = Image.new("RGBA", (int(w) + 4, int(h) + 4), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([2, 2, w, h], int(fn.size * 0.45), fill=(255, 255, 255, 255))
+    d.rounded_rectangle([2, 2, w, h], int(fn.size * 0.45), fill=fondo)
     for i, r in enumerate(righe):
-        d.text(((w - fn.getlength(r)) / 2 + 2, 2 + pad * 0.6 + i * lh - bb[1] + (lh - (bb[3] - bb[1])) / 2), r, font=fn, fill=(15, 15, 15))
+        d.text(((w - fn.getlength(r)) / 2 + 2, 2 + pad * 0.6 + i * lh - bb[1] + (lh - (bb[3] - bb[1])) / 2), r, font=fn, fill=col)
     im.save(path); return im.size
 
 
@@ -111,6 +111,9 @@ def main():
     off = float(a[a.index("--offset") + 1]) if "--offset" in a else 0.0
     t_dopo, y_dopo = (float(a[a.index("--y-dopo") + 1]), float(a[a.index("--y-dopo") + 2])) if "--y-dopo" in a else (1e9, yrel)
     tra = [(float(a[i + 1]), float(a[i + 2]), float(a[i + 3])) for i in range(len(a)) if a[i] == "--y-tra"]
+    # --stile-tra DA A FONDO TESTO (esadecimali): altro colore del riquadro, es. per il secondo speaker di un dialogo
+    hexc = lambda x: tuple(int(x.lstrip("#")[j:j + 2], 16) for j in (0, 2, 4))
+    stili = [(float(a[i + 1]), float(a[i + 2]), hexc(a[i + 3]) + (255,), hexc(a[i + 4])) for i in range(len(a)) if a[i] == "--stile-tra"]
     pj = next((x for x in a[2:] if x.endswith(".json")), None)
     parole = [tuple(x) for x in json.load(open(pj))] if pj else parole_da_video(vin)
     if not pj: json.dump([list(map(lambda v: v if isinstance(v, str) else float(v), x)) for x in parole], open(vout + ".parole.json", "w"), ensure_ascii=False)
@@ -121,7 +124,9 @@ def main():
     tmp = tempfile.mkdtemp(); ins = ["-i", vin]; fc = []; prev = "0:v"
     subs = blocchi(parole)
     for k, (s, e, t) in enumerate(subs):
-        p = os.path.join(tmp, f"{k:04d}.png"); w, h = png(t, W, p); ins += ["-i", p]
+        p = os.path.join(tmp, f"{k:04d}.png"); m = (s + e) / 2
+        st = next(((fo, co) for da, aa, fo, co in stili if da <= m <= aa), ((255, 255, 255, 255), (15, 15, 15)))
+        w, h = png(t, W, p, *st); ins += ["-i", p]
         fc.append(f"[{prev}][{k+1}:v]overlay=x=(W-w)/2:y={int(H*next((yt for da, aa, yt in tra if s < aa and e > da), y_dopo if s >= t_dopo else yrel))}-h/2:enable='between(t,{s:.3f},{e:.3f})'[v{k}]"); prev = f"v{k}"
     script = os.path.join(tmp, "fc.txt"); open(script, "w").write(";".join(fc))
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex_script", script, "-map", f"[{prev}]", "-map", "0:a?",
