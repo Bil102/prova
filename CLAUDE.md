@@ -29,7 +29,7 @@ Dopo aver scritto o modificato `script_it.txt`, lancia `python3 localizza.py ver
 **Banner/immagine del titolo grafico: solo su richiesta esplicita dell'utente** (le proposte di frase
 invece sempre). Stile preferito recente: box bianco arrotondato con testo nero e parola chiave rossa,
 sotto box rosso con testo bianco e una parola evidenziata in giallo (script `banner_box.py`).
-**Cambiare stile a ogni video, sempre, senza che l'utente lo ripeta** (19/12/2026: "non serve che te lo dico tutte le volte"). Quando li chiede, **libertà creativa**: variare layout, colori, evidenziazioni e box tra un video e
+**Cambiare stile a ogni video, sempre, senza che l'utente lo ripeta** (19/12/2026: "non serve che te lo dico tutte le volte"; ribadito il 22/12). Prima di farne uno nuovo, leggi `riferimenti/stili_banner_usati.md` e scegli uno stile diverso dagli ultimi; poi aggiungilo lì. Quando li chiede, **libertà creativa**: variare layout, colori, evidenziazioni e box tra un video e
 l'altro (l'utente lo ha ribadito in R01 W9: "cambia gli stili ogni tanto"; R01 W9 = box bianco/rosso) prendendo spunto dagli esempi in `riferimenti/banner_esempi/` (box impilati, fasce, parole
 chiave colorate o evidenziate, citazioni tra virgolette), sempre leggibili e coerenti con l'hook.
 
