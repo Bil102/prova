@@ -71,6 +71,11 @@ Quando l'utente fornisce il video pulito (senza sottotitoli), oltre a quanto chi
 - Scatola del concorrente in mano a persone, se non adattabile bene → sostituire l'inquadratura con
   una foto del nostro prodotto (`risorse/prodotto/`).
 - CTA finale del concorrente → sostituirla con una delle nostre CTA (`risorse/cta/`).
+- **Montaggi dell'utente: controllare sempre le scatole dei concorrenti** (22/12/2026). A volte restano
+  pochi fotogrammi per tagli imprecisi: segnalarli all'utente (o toglierli tenendo fermo il fotogramma
+  buono accanto, se chiede di sistemare). **Prime Drum (PrimeDrum, packaging viola/blu tipo
+  "Washing Machine Cleaner Pro") non si deve vedere mai**, nemmeno un fotogramma; **Uproot si può lasciare.**
+  Caso GB R01 Cartella B: 1:23.9 e 2:02.2.
 - Il titolo grafico dell'hook va ricreato nello stesso stile dell'originale (banda, colori, font).
 - Packaging **Uproot Clean** accettato (quasi uguale a Revive Drum): i B-roll Uproot si possono usare
   come sostituti; nei video con packaging Uproot le clip originali restano, salvo scatola troppo in
