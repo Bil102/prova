@@ -25,8 +25,7 @@ Nomi di file e cartelle: `python3 strumenti/nome_creativa.py componi|controlla|c
 
 Dal PDF "Processi Editor & Traduzioni" (valgono anche per le traduzioni): il titolo grafico è a sua volta
 un hook, non deve spoilerare, stesso livello di consapevolezza e stesso funnel (TOFU/MOFU/BOFU) dell'hook
-verbale; nei video lunghi la musica cambia circa ogni 2 minuti restando coerente con la reference (si
-può usare anche il sottofondo della reference tolta la voce: `strumenti/estrai_sottofondo.sh`); più hook
+verbale; più hook
 = voce del body generata una volta sola, un file per hook in una cartella col nome senza l'hook.
 
 ## Regole di adattamento — SEMPRE valide
@@ -68,6 +67,13 @@ sdoppiata"). Ordine: voce a velocità 1.0 → pause tagliate (step `voce`) → f
 durata del video accelerato dall'utente → `node strumenti/mp3cut_velocizza.js in.mp3 FATTORE out.mp3`.
 Il video lo accelera l'utente con il suo programma: non accelerarlo.
 Quando l'utente dà la durata del video, consegna **solo** la voce accelerata (non anche quella a velocità 1.0).
+
+**Sottofondo (23/12/2026): di base si estrae dalla reference**, così restano musica e suoni originali:
+`bash strumenti/estrai_sottofondo.sh reference.mp4 sottofondo.mp3` (Demucs, toglie la voce), poi stesso
+volume relativo alla voce che ha nella reference e stessa velocità del montaggio dell'utente. Se il
+risultato è di qualità pessima (voce inglese che resta, suono acquoso/metallico), dirlo all'utente e
+proporre una musica ElevenLabs coerente col mood, come prima. Così vale anche la regola "musica coerente
+con la reference" del PDF processi.
 
 ## Voci ElevenLabs fisse
 - **Tecnico / idraulico** (il personaggio che ripara lavatrici e spiega l'accumulo): `AoQcyQ0uBn3qwl32V08U`.
