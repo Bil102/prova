@@ -14,6 +14,21 @@ Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trasc
 adattamento, voce); montaggio, B-roll, musica ed export li fa l'utente in CapCut. Non lanciare
 `monta`/`musica`/`esporta` salvo richiesta esplicita.
 
+## Variazioni e iterazioni (Var / Iter) — dal 23/12/2026
+Oltre alle traduzioni, l'utente porta anche Var e Iter di una winner. Per queste vale
+@regole_variazioni_iterazioni.md (una variabile alla volta, comanda la winner, si parte dal file della
+winner, **la voce della winner non si cambia** nelle Var: si clona con ElevenLabs; Iter in coppia,
+di base Iter1 = altro momento, Iter2 = altro narratore solo voce fuori campo). Il testo italiano segue
+comunque @regole_adattamento.md. Prima di lavorare leggere la scheda (INDICAZIONI EDITOR) e dire
+all'utente quale scalino o modo si sta facendo e cosa resta identico; se la scheda non c'è, chiederla.
+Nomi di file e cartelle: `python3 strumenti/nome_creativa.py componi|controlla|cartella` (nomenclatura Filicom).
+
+Dal PDF "Processi Editor & Traduzioni" (valgono anche per le traduzioni): il titolo grafico è a sua volta
+un hook, non deve spoilerare, stesso livello di consapevolezza e stesso funnel (TOFU/MOFU/BOFU) dell'hook
+verbale; nei video lunghi la musica cambia circa ogni 2 minuti restando coerente con la reference (si
+può usare anche il sottofondo della reference tolta la voce: `strumenti/estrai_sottofondo.sh`); più hook
+= voce del body generata una volta sola, un file per hook in una cartella col nome senza l'hook.
+
 ## Regole di adattamento — SEMPRE valide
 
 Ogni volta che traduci, adatti o correggi un testo italiano per questo progetto (in chat o
