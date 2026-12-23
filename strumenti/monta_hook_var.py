@@ -12,7 +12,7 @@ G = f'{S}/gbr05m/v3.mp4'
 BG = f'{S}/c588w/sep/htdemucs_ft/testa/no_vocals.wav'
 FONT_T = '/home/user/prova/risorse/font/anton-latin-400-normal.woff'
 FONT_S = '/home/user/prova/risorse/font/montserrat-latin-700-normal.woff'
-OUT = f'{P}/video'; TMP = f'{S}/c588w/build'; os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
+OUT = f'{P}/consegna/Var1 C588 IT Trad (TOFU-SA-AutoritàTecnicoAceto) (BucatoPuzza) (ADV-NonnoTecnico)'; TMP = f'{S}/c588w/build'; os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
 FPS = 30; TAGLIO = 129  # primo fotogramma del body (4,30 s)
 PAR = '(BucatoPuzza) (ADV-NonnoTecnico)'
 
@@ -27,7 +27,7 @@ HOOK = {  # clip: (sorgente, inizio s, durata s; l'ultima prende il resto)
                tit=["L'ACETO NON HA FUNZIONATO?", "{NON È COLPA TUA}"]),
     'H9': dict(angle='AutoritàTecnicoAceto', clip=[('W', 0.2, 0.9), ('W', 2.6, None)],
                tit=["L'ACETO IN LAVATRICE", "È UN {ERRORE}"]),
-    'H10': dict(angle='AutoritàTecnicoRimedi', clip=[(A, 24.6, None)],
+    'H10': dict(angle='AutoritàTecnicoRimedi', clip=[(f'{P}/broll/insalata.mp4', 0.3, None)],
                 tit=["L'ACETO VA SULL'{INSALATA},", "NON IN LAVATRICE"]),
     'H12': dict(angle='AutoritàTecnicoRimedi', clip=[(G, 200.0, 1.9), (G, 159.2, None)],
                 tit=["PUZZA ANCORA DOPO ACETO", "E PASTIGLIE? {ECCO PERCHÉ}"]),
