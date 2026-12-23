@@ -3,6 +3,11 @@
 Fonte: PDF Filicom "Variazioni & Iterazioni" e "Processi Editor & Traduzioni" (dicembre 2026).
 Valgono insieme a `regole_adattamento.md` (il testo italiano segue sempre quelle regole).
 
+## Chi è chi
+**PM (Project Manager) = Diego** (Diego S.): assegna le task su ClickUp, scrive le schede nel doc
+"VSL Script", approva i video in DA APPROVARE, gestisce le correzioni, dà gli ok intermedi (es. foto
+avatar). In chat chiamarlo Diego.
+
 ## Le basi
 Tutto parte da una **winner**: una creativa che in test ha funzionato.
 - **Variazione (Var):** stesso video, cambia **un solo pezzo**, scelto tra i 7 scalini.
