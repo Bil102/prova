@@ -29,6 +29,11 @@ def r(i, a=0, d=None):
     s, e = SH[f'r{i}']; return (R20, s + a, (d or (e - s - a)))
 def m(nome, a, d): return (f'{MAT}/{nome}', a, d)
 def b(nome, a, d): return (f'{BR}/{nome}.mp4', a, d)
+MIX = f'{S}/mixkit/clip'
+def x(nome, a, d): return (f'{MIX}/{nome}.mp4', a, d)  # clip Mixkit (vere, licenza gratuita)
+_CL = [l.strip()[2:] for l in open(f'{S}/c588w/lib/cart/lista.txt')]
+def c(i, a, d): return (f'{S}/dl_cartella_clip/' + _CL[i], a, d)  # cartella clip dell'utente
+HN = '/home/user/prova/progetti/iter2_c588/hook_nuovi'
 ACETO = 'ssstik.io_@donatavinciguerra_1778688520752 (1).mp4'
 INS = '/home/user/prova/progetti/var1_c588/broll/insalata.mp4'
 WA = f'{BR}/winner_apertura_pulita.mp4'  # winner 4.30-16.83 s, senza sottotitoli
@@ -38,20 +43,20 @@ EDL = [
     (0.0, 8.35, [(WA, 0.0, 7.75)]),                       # = frase 1 della winner (asciugamani, schiuma, melma)
     (8.35, 11.55, [(WA, 7.75, 3.2)]),                     # "Guarda cosa esce..."
     (11.55, 13.2, [(WA, 10.95, 1.55)]),                   # "Ecco cosa c'era dietro il cestello"
-    (13.2, 15.2, [r(116), g(6)]),                         # "Prima di dirti che la tua e' a posto"
-    (15.2, 22.3, [b('lav_fila', 0, 4.0), b('lav_coperta_cane', 0, 3.4)]),   # Giulia, lavanderia, coperte dei cani
-    (22.3, 26.7, [b('lav_tecnico_pannello', 0, 4.6)]),    # il tecnico tirava fuori la melma
+    (13.2, 15.2, [x('centrifuga', 1.0, 2.0)]),                         # "Prima di dirti che la tua e' a posto"
+    (15.2, 22.3, [x('lavanderia_fila', 6.0, 3.5), x('donna_aspetta_lavanderia', 1.0, 3.6)]),   # Giulia, lavanderia, coperte dei cani
+    (22.3, 26.7, [c(10, 0.0, 1.5), c(9, 1.0, 2.5)]),    # il tecnico tirava fuori la melma
     (26.7, 31.9, [g(44), g(45), r(113)]),                 # ce l'ha anche la tua
     (31.9, 34.2, [g(39), g(43)]),                         # intercapedine chiusa
-    (34.2, 40.3, [g(84), g(48), g(49), r(118, 0, 1.6)]),  # l'acqua ci passa, residui
+    (34.2, 40.3, [x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # l'acqua ci passa, residui
     (40.3, 45.1, [m('snaptik_7469050745371757846_v3.mp4', 3.0, 3.0), g(51)]),  # ammorbidente, pellicola
     (45.1, 53.7, [r(225, 0, 2.2), g(52), g(56), g(60), r(134)]),            # peli, sebo
     (53.7, 58.3, [g(65), g(24)]),                         # riporta pezzetti sulla tua roba
-    (58.3, 62.4, [g(23, 0, 1.6), g(62, 0, 1.4), b('lav_coperta_cane', 3.4, 1.5)]),  # maglietta, asciugamani, coperta
+    (58.3, 62.4, [x('ragazza_carica', 6.0, 2.2), x('carica_panni', 4.0, 2.0)]),  # maglietta, asciugamani, coperta
     (62.4, 64.8, [g(17)]),                                # odore di muffa
     (64.8, 68.9, [g(96), g(97), g(36)]),                  # non e' colpa tua, e' la lavatrice
     (68.9, 71.0, [g(94)]),                                # la parte che ti dara' fastidio
-    (71.0, 78.2, [g(92), m('scaffale_calgon_euro.mp4', 0, 1.9), b('lav_fila', 4.0, 1.0), g(13)]),  # provate tutte, 12 lavatrici
+    (71.0, 78.2, [m('corsia_detersivi_euro.mp4', 0, 2.0), x('lavanderia_fila', 0.5, 2.5), x('carica_panni', 8.0, 2.8)]),  # provate tutte, 12 lavatrici
     (78.2, 79.5, [m(ACETO, 38.2, 1.4)]),                  # l'aceto e' il piu' famoso
     (79.5, 85.4, [(INS, 0.2, 4.8)]),                      # condimento per l'insalata
     (85.4, 92.1, [m(ACETO, 40.5, 2.4), m(ACETO, 25.6, 2.0), g(59)]),        # acido debole, grasso
@@ -59,10 +64,10 @@ EDL = [
     (103.2, 109.8, [g(61), g(79), g(80), g(100)]),        # non tocca i peli, l'odore torna
     (109.8, 112.7, [m('ssstik.io_@passionecasa_1778688822107.mp4', 0.5, 3.0)]),  # bicarbonato
     (112.7, 115.8, [g(70), g(71)]),                       # candeggina sulla guarnizione
-    (115.8, 119.5, [b('lav_consiglio', 0, 2.6)]),         # i miei clienti, lavare da me
+    (115.8, 119.5, [x('donna_carica', 3.0, 3.5)]),         # i miei clienti, lavare da me
     (119.5, 124.0, [g(72), g(74)]),                       # nessuna soluzione
     (124.0, 131.8, [g(46), g(44, 0, 1.2), m('tecnico_cassetta_attrezzi_IT.mp4', 0.5, 2.5), m('veo_scatola_su_lavatrice_IT.mp4', 0.5, 2.5)]),
-    (131.8, 138.0, [b('lav_cliente_sabato', 0, 5.0)]),    # la cliente del sabato con le coperte dei cani
+    (131.8, 138.0, [x('uomo_carica', 10.0, 3.0), x('donna_aspetta_lavanderia', 6.0, 3.0)]),    # la cliente del sabato con le coperte dei cani
     (138.0, 146.6, [g(99), g(101), g(81), g(95)]),        # l'ho incontrata, la sua lavatrice non puzzava piu'
     (146.6, 150.0, [m('R16_9m21_scatola_in_mano_IT.mp4', 0.3, 3.6)]),       # scatola di capsule
     (150.0, 162.0, [g(103), g(104), g(72), g(51), g(35)]),                  # tre enzimi, amilasi, pellicola
@@ -70,10 +75,10 @@ EDL = [
     (179.4, 188.2, [g(53), g(106), g(107), g(52), g(73)]),                  # lipasi, grasso, batteri
     (188.2, 199.1, [m('copy_231A6673-505C-430F-9406-B29CAA6A18E1.mov', 2.0, 3.0), g(84), g(85), g(86), g(87),
                     m('copy_6A57EAD2-EBE5-4D7A-B76B-96C389CD78D0.mov', 16.0, 3.0), g(88)]),  # schiuma ovunque, scarico
-    (199.1, 206.0, [b('lav_cucce', 0, 4.0), b('lav_tecnico_pannello', 0, 2.6)]),          # lavatrice delle cucce, tecnico
-    (206.0, 208.2, [b('lav_acqua_nera', 0, 2.2)]),         # acqua NERA
+    (199.1, 206.0, [x('industriale', 1.0, 4.0), c(8, 0.0, 1.4)]),          # lavatrice delle cucce, tecnico
+    (206.0, 208.2, [(f'{HN}/body_acqua_nera.mp4', 0.0, 2.2)]),         # acqua NERA
     (208.2, 218.8, [r(182), g(39), g(81), m('copy_6A57EAD2-EBE5-4D7A-B76B-96C389CD78D0.mov', 40.0, 3.0), g(36)]),  # pannello, sparito
-    (218.8, 227.3, [b('lav_consiglio', 2.6, 2.4), g(111), g(113)]),        # consigliarla ai clienti
+    (218.8, 227.3, [x('donna_aspetta_lavanderia', 9.0, 2.4), x('gatto', 2.0, 2.2), c(65, 0.0, 2.5), c(72, 0.0, 2.5)]),        # consigliarla ai clienti
     (227.3, 234.6, [r(185), r(186), r(225, 2.2, 3.5)]),    # tre pastori tedeschi, cucce
     (234.6, 242.9, [g(18), m('testimonial.mp4', 0.0, 2.3), r(225, 0, 2.2)]),  # foto dei bambini, messaggio
     (242.9, 249.7, [g(100), g(101), g(110)]),              # husky golden labrador, pulito
@@ -96,13 +101,25 @@ def leggi(src, t0, d, n):
     return [fr[min(len(fr) - 1, int(j * len(fr) / n))] for j in range(n)]
 
 
+def mappa_tempi():
+    """L'EDL e' scritto sui tempi della voce vecchia: li converte nei tempi della voce nuova allineando le parole."""
+    norm = lambda t: re.sub(r"[^\w]", '', t.lower())
+    A = json.load(open(f'{VOCE}/voce_vecchia_gfKK/body_parole.json')); B = json.load(open(f'{VOCE}/body_parole.json'))
+    xs, ys = [0.0], [0.0]
+    for blk in difflib.SequenceMatcher(None, [norm(w[2]) for w in A], [norm(w[2]) for w in B], autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            if A[blk.a + k][0] > xs[-1] and B[blk.b + k][0] > ys[-1]: xs.append(A[blk.a + k][0]); ys.append(B[blk.b + k][0])
+    return lambda t: float(np.interp(t, xs, ys))
+
+
 def body_video(L):
+    MAP = mappa_tempi()
     out = f'{TMP}/body_noa.mp4'
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-',
                           '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     fatti = 0; log = []
     for a, bb, shots in EDL:
-        bb = L if bb is None else bb
+        bb = L if bb is None else MAP(bb)
         n_tot = int(round(bb * FPS)) - fatti
         disp = sum(d for _, _, d in shots)
         quote = [d / disp * n_tot for _, _, d in shots]
@@ -167,16 +184,20 @@ def blocchi(w):
 
 
 def sottotitoli(video, subs, out):
-    """Sovrappone i sottotitoli a gruppi (ffmpeg non regge centinaia di overlay in un colpo)."""
-    cur = video
-    for gi in range(0, len(subs), 40):
-        ins, fc, prev = ['-i', cur], [], '0:v'
-        for q, (a, bb, tx) in enumerate(subs[gi:gi + 40], 1):
-            sp = f'{TMP}/s_{gi + q}.png'; hh = v.sottotitolo(tx, sp); ins += ['-i', sp]
-            fc.append(f"[{prev}][{q}:v]overlay=0:{1196 - hh // 2}:enable='between(t,{a:.3f},{bb:.3f})'[s{q}]"); prev = f's{q}'
-        nxt = f'{TMP}/sub_tmp{gi}.mp4' if gi + 40 < len(subs) else out
-        run('ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', nxt)
-        cur = nxt
+    """Sottotitoli in un solo passaggio: una traccia di PNG trasparenti (concat con durate) sovrapposta al video."""
+    from PIL import Image
+    vuoto = f'{TMP}/s_vuoto.png'; Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)).save(vuoto)
+    righe, t = [], 0.0
+    for q, (a, bb, tx) in enumerate(subs):
+        sp = f'{TMP}/s_{q}.png'; hh = v.sottotitolo(tx, sp)
+        im = Image.open(sp); full = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); full.alpha_composite(im, (0, 1196 - hh // 2)); full.save(sp)
+        if a > t: righe += [f"file '{vuoto}'", f'duration {a - t:.3f}']
+        righe += [f"file '{sp}'", f'duration {bb - max(a, t):.3f}']; t = bb
+    righe += [f"file '{vuoto}'", 'duration 1.0', f"file '{vuoto}'"]
+    open(f'{TMP}/subs_lista.txt', 'w').write('\n'.join(righe) + '\n')
+    run('ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', video, '-f', 'concat', '-safe', '0', '-i', f'{TMP}/subs_lista.txt', '-filter_complex',
+        '[1:v]fps=30,format=rgba[s];[0:v][s]overlay=0:0:eof_action=pass:shortest=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '17',
+        '-preset', 'veryfast', '-pix_fmt', 'yuv420p', out)
 
 
 def livello(f, a=None, bb=None):
@@ -186,7 +207,10 @@ def livello(f, a=None, bb=None):
 
 def body():
     voce = f'{VOCE}/body_x1.32.mp3'; L = v.dur(voce) + 0.3
-    vid, nfr = body_video(L); L = nfr / FPS
+    vid = f'{TMP}/body_noa.mp4'
+    if os.environ.get('ITER2_RIUSA_SCENE') and os.path.exists(vid): nfr = int(round(v.dur(vid) * FPS))  # scene gia' montate
+    else: vid, nfr = body_video(L)
+    L = nfr / FPS
     testo = open(f'{P}/script_it.txt').read().replace('\n', ' ')
     subs = blocchi(allinea(f'{VOCE}/body_parole.json', testo))
     json.dump(subs, open(f'{TMP}/body_sub.json', 'w'), ensure_ascii=False, indent=0)
