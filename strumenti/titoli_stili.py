@@ -24,6 +24,7 @@ STILI = {
     'rosso_arrot':    dict(font=MONT, size=78, righe=[(BIANCO, ROSSO)], ev=GIALLO, forma='box', raggio=40),
     'bianco_rossonero': dict(font=INTER, size=80, righe=[(NERO, BIANCO)], ev=ROSSO, forma='box_unico', raggio=18),
     'fascia_sottile': dict(font=ANTON, size=124, righe=[(BIANCO, None)], ev=GIALLO, forma='libero', contorno=8, barretta=ROSSO),
+    'domanda_verde':  dict(font=INTER, size=82, righe=[(BIANCO, None)], ev=(70, 220, 110), forma='libero', contorno=8),
     'box_verde':      dict(font=MONT, size=64, righe=[(BIANCO, VERDE)], ev=GIALLO, forma='box_unico', raggio=24),
     'barrato':        dict(font=INTER, size=82, righe=[(NERO, BIANCO)], ev=ROSSO, forma='box', raggio=16),
 }
@@ -96,21 +97,21 @@ def titolo(righe, stile, path, larghezza_max=960):
     return H
 
 
-TITOLI = {
-    'I1': {'H1': (["L'ACETO FUNZIONA.", "PER 24 ORE"], 'bianco_rosso'),
-           'H2': (["UN TECNICO NON LO", "METTEREBBE {MAI}"], 'fascia_rossa'),
-           'H3': (["IL TRUCCO DELL'ACETO", "È UNA _TRAPPOLA_"], 'box_blu'),
-           'H5': (["DUE GIORNI DOPO", "PUZZAVA DI NUOVO"], 'enorme'),
-           'H9': (["QUESTO SUCCEDE OGNI VOLTA", "CHE METTI {L'ACETO}"], 'bianco_giallo'),
-           'H10': (["L'{INSALATA} SI CONDISCE.", "LA LAVATRICE NO”"], 'citazione'),
-           'H12': (["IL MOTIVO CHE", "NESSUNO TI HA DETTO"], 'nero_giallo')},
-    'I2': {'H1': (["IN LAVANDERIA L'ACETO", "DURA {UN GIORNO}"], 'sfalsati'),
-           'H2': (["18 ANNI DI LAVANDERIA.", "L'ACETO? {MAI}"], 'fascia_gialla'),
-           'H3': (["NON CADERE IN", "QUESTO {TRUCCO}"], 'rosso_arrot'),
-           'H5': (["NON È COLPA TUA.", "È COLPA {SUA}"], 'bianco_rossonero'),
-           'H9': (["L'ACETO IN LAVATRICE", "FA {QUESTO}"], 'fascia_sottile'),
-           'H10': (["ACETO IN LAVATRICE? TANTO", "VALE CONDIRCI L'{INSALATA}"], 'box_verde'),
-           'H12': (["SA DI CANE BAGNATO", "ANCHE ~PULITO~?"], 'barrato')},
+TITOLI = {  # v2: titoli che aprono una domanda (approvati il 28/12/2026)
+    'I1': {'H1': (["DOVE FINISCE {LA PUZZA}", "QUANDO METTI L'ACETO?"], 'bianco_rosso'),
+           'H2': (["PERCHÉ I TECNICI NON", "USANO {MAI} L'ACETO?"], 'fascia_rossa'),
+           'H3': (["IL TRUCCO DELL'ACETO", "HA UN PROBLEMA", "CHE _NESSUNO DICE_"], 'box_blu'),
+           'H5': (["PUZZA DI NUOVO DOPO 2 GIORNI?", "IL MOTIVO È {QUI DENTRO}"], 'enorme'),
+           'H9': (["GUARDA COSA FA L'ACETO", "DENTRO {LA LAVATRICE}"], 'bianco_giallo'),
+           'H10': (["STAI CONDENDO LA LAVATRICE", "COME UN'{INSALATA}?"], 'domanda_verde'),
+           'H12': (["SA ANCORA DI CANE BAGNATO?", "GUARDA {DA DOVE VIENE}"], 'nero_giallo')},
+    'I2': {'H1': (["IN 18 ANNI DI LAVANDERIA", "HO VISTO L'ACETO FARE {QUESTO}"], 'sfalsati'),
+           'H2': (["NELLA MIA LAVANDERIA L'ACETO", "È {VIETATO}. ECCO PERCHÉ"], 'fascia_gialla'),
+           'H3': (["IL TRUCCO CHE SBAGLIANO", "{TUTTI} I MIEI CLIENTI"], 'rosso_arrot'),
+           'H5': (["PUZZA DI NUOVO DOPO 2 GIORNI?", "IL COLPEVOLE", "{NON È CHI PENSI}"], 'bianco_rossonero'),
+           'H9': (["COSA SUCCEDE DAVVERO QUANDO", "METTI L'ACETO IN {LAVATRICE}"], 'fascia_sottile'),
+           'H10': (["PERCHÉ NON DEVI TRATTARE", "LA LAVATRICE", "COME UN'{INSALATA}"], 'box_verde'),
+           'H12': (["SA ANCORA DI CANE BAGNATO?", "ECCO DOVE SI {NASCONDE}", "LA PUZZA"], 'barrato')},
 }
 
 if __name__ == '__main__':
