@@ -18,7 +18,7 @@ CFG = {
     'I1': {'H1': ('I1_H1_a', 'I1_H1_b', 'indovinello', (540, 900)),
            'H2': ('I1_H2_a', 'I1_H2_b', 'impatto', None),
            'H3': ('I1_H3_a', 'I1_H3_b', 'taglio', None),
-           'H5': ('I1_H5_a', 'I1_H5_b2', 'taglio', None),
+           'H5': ('I1_H5_solo', None, 'taglio', None),
            'H9': ('W', None, 'stop', None),
            'H10': (f'{BR}/insalata_iter1.mp4', 'I1_H10_b', 'taglio', None),
            'H12': ('I1_H12_a', 'I1_H12_b', 'taglio', None)},
@@ -31,6 +31,7 @@ CFG = {
            'H12': ('I2_H12_a', 'I2_H12_b', 'taglio', None)},
 }
 RITAGLI = {'I1_H2_a': (130, 480, 820, 1440), 'I1_H3_a': (237, 770, 647, 1150), 'I1_H3_b': (0, 0, 960, 1707), 'I2_H12_a': (300, 560, 765, 1360)}
+MIN_HOOK = 4.5  # durata minima a schermo dell'hook (visual + titolo); la voce del body parte comunque subito
 TMP = f'{S}/c588w/hook_iter'; os.makedirs(TMP, exist_ok=True)
 
 
@@ -76,6 +77,8 @@ def video(it, h, N):
     a, b, eff, centro = CFG[it][h]
     if a == 'W':
         fr = v.winner_pulito(0.0, N); fr += [fr[-1]] * (N - len(fr))
+    elif b is None:  # una sola clip per tutto l'hook (meno tagli)
+        fr = ricampiona(leggi_clip(a), N)
     else:
         A = leggi_clip(a); B = leggi_clip(b)
         na = min(len(A), int(round(N * (0.55 if 'insalata' in a else 0.5))))
@@ -98,7 +101,7 @@ def video(it, h, N):
             if (k // 4) % 2 == 0:
                 o = fr[k].copy(); cv2.rectangle(o, (0, 0), (1079, 1919), (30, 30, 230), 46); fr[k] = cv2.addWeighted(o, 0.75, fr[k], 0.25, 0)
     if eff == 'stop':  # cerchio rosso che si disegna sul cestello dopo mezzo secondo
-        for k in range(15, len(fr)):
+        for k in range(15, min(len(fr), 83)):  # 83: cambio scena nella winner
             ang = min(360, (k - 15) * 40)
             cv2.ellipse(fr[k], (560, 1010), (330, 300), -90, 0, ang, (40, 40, 235), 16, cv2.LINE_AA)
             if ang >= 360:
@@ -125,7 +128,8 @@ SFX = {'indovinello': ('rivelazione', 0.0), 'impatto': ('impatto', 0.0), 'stop':
 
 
 def hook(it, h):
-    wav0 = f'{TMP}/{it}_{h}_voce.wav'; L = audio(it, h, wav0); N = int(round(L * FPS))
+    wav0 = f'{TMP}/{it}_{h}_voce.wav'; L = audio(it, h, wav0)
+    LV = max(L, MIN_HOOK); N = int(round(LV * FPS)); E = N / FPS - L  # E: secondi in cui l'hook resta sopra l'inizio del body
     fr = video(it, h, N)
     noa = f'{TMP}/{it}_{h}_noa.mp4'
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-',
@@ -142,6 +146,12 @@ def hook(it, h):
     for k, (a, b, t) in enumerate(subs):
         sp = f'{TMP}/{it}_{h}_s{k}.png'; hh = v.sottotitolo(t, sp); ins += ['-i', sp]
         fc.append(f"[{prev}][{k + 2}:v]overlay=0:{1196 - hh // 2}:enable='between(t,{a:.3f},{min(b, L):.3f})'[v{k + 1}]"); prev = f'v{k + 1}'
+    if E > 0.05:  # sottotitoli del body nei secondi in cui l'hook e' ancora a schermo
+        if it == 'I1': bs = [(t0 + a, t0 + b, t) for t0, ss in json.load(open(f'{S}/c588w/iter1/tempi.json')) for a, b, t in ss]
+        else: bs = json.load(open(f'{S}/c588w/iter2/body_sub.json'))
+        for j, (a, b, t) in enumerate([x for x in bs if x[0] < E]):
+            sp = f'{TMP}/{it}_{h}_bs{j}.png'; hh = v.sottotitolo(t, sp); ins += ['-i', sp]
+            fc.append(f"[{prev}][{len(ins) // 2 - 1}:v]overlay=0:{1196 - hh // 2}:enable='between(t,{L + a:.3f},{L + min(b, E):.3f})'[b{j}]"); prev = f'b{j}'
     graf = f'{TMP}/{it}_{h}_graf.mp4'
     subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fc), '-map', f'[{prev}]', '-c:v', 'libx264', '-crf', '16',
                     '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', graf], check=True)
@@ -153,18 +163,19 @@ def hook(it, h):
                         f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=-9dB,adelay={int(t0 * 1000)}|{int(t0 * 1000)}[s];'
                         f'[0:a][s]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', '-ar', '44100', '-ac', '2', wav], check=True)
     else: subprocess.run(['cp', wav0, wav], check=True)
-    return graf, wav, L
+    return graf, wav, L, E
 
 
 def finale(it, h):
-    graf, wav, L = hook(it, h)
+    graf, wav, L, E = hook(it, h)
+    tb = f'[1:v]trim=start={E:.4f},setpts=PTS-STARTPTS[b];[0:v][b]concat=n=2:v=1:a=0'
     if it == 'I1':
         body, bwa = f'{S}/c588w/iter1/body_sub.mp4', f'{S}/c588w/iter1/body.wav'
         ang = v.HOOK[h]['angle']
         cart = 'Iter1 C588 IT Trad (TOFU-SA-AutoritàTecnicoAceto) (BucatoPuzza) (ADV-NonnoTecnico)'
         out = f'/home/user/prova/progetti/iter1_c588/consegna/{cart}/Iter1 {h} C588 IT Trad (TOFU-SA-{ang}) (BucatoPuzza) (ADV-NonnoTecnico).mp4'
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', graf, '-i', body, '-i', wav, '-i', bwa,
-                        '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[v];[2:a][3:a]concat=n=2:v=0:a=1[a]', '-map', '[v]', '-map', '[a]',
+                        '-filter_complex', tb + '[v];[2:a][3:a]concat=n=2:v=0:a=1[a]', '-map', '[v]', '-map', '[a]',
                         '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', out], check=True)
     else:
         body, bwa = f'{S}/c588w/iter2/body_sub.mp4', f'{S}/c588w/iter2/body.wav'
@@ -173,7 +184,7 @@ def finale(it, h):
         out = f'/home/user/prova/progetti/iter2_c588/consegna/{cart}/Iter2 {h} C588 IT Trad (TOFU-SA-{ang}) (BucatoPuzza) (ADV-NonnoTecnico).mp4'
         av = avatar(h, L)
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', graf, '-i', body, '-i', wav, '-i', bwa, '-i', av,
-                        '-filter_complex', '[0:v][1:v]concat=n=2:v=1:a=0[c];[4:v]setpts=PTS-STARTPTS[av];[c][av]overlay=770:640:eof_action=pass[v];[2:a][3:a]concat=n=2:v=0:a=1[a]',
+                        '-filter_complex', tb + '[c];[4:v]setpts=PTS-STARTPTS[av];[c][av]overlay=770:640:eof_action=pass[v];[2:a][3:a]concat=n=2:v=0:a=1[a]',
                         '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', out], check=True)
     print(it, h, round(v.dur(out), 2), os.path.basename(out), flush=True)
 

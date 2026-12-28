@@ -100,7 +100,7 @@ def titolo(righe, stile, path, larghezza_max=960):
 TITOLI = {  # v2: titoli che aprono una domanda (approvati il 28/12/2026)
     'I1': {'H1': (["DOVE FINISCE {LA PUZZA}", "QUANDO METTI L'ACETO?"], 'bianco_rosso'),
            'H2': (["PERCHÉ I TECNICI NON", "USANO {MAI} L'ACETO?"], 'fascia_rossa'),
-           'H3': (["IL TRUCCO DELL'ACETO", "HA UN PROBLEMA", "CHE _NESSUNO DICE_"], 'box_blu'),
+           'H3': (["IL TRUCCO DELL'ACETO HA UN", "PROBLEMA CHE _NESSUNO DICE_"], 'box_blu'),
            'H5': (["PUZZA DI NUOVO DOPO 2 GIORNI?", "IL MOTIVO È {QUI DENTRO}"], 'enorme'),
            'H9': (["GUARDA COSA FA L'ACETO", "DENTRO {LA LAVATRICE}"], 'bianco_giallo'),
            'H10': (["STAI CONDENDO LA LAVATRICE", "COME UN'{INSALATA}?"], 'domanda_verde'),
