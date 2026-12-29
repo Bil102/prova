@@ -10,6 +10,8 @@ e l'altro l'utente può intervenire a mano sui file del progetto.
 
 **Preparare in anticipo i video successivi** (20/12/2026, l'utente l'aveva già chiesto): appena arriva una cartella, scaricare e trascrivere subito **tutti** i video (e bozza dell'adattamento), mentre si lavora sul primo; non aspettare di arrivarci.
 
+**Drive: mai spostare, cestinare, rinominare o cancellare file se l'utente non lo chiede** (29/12/2026: avevo cestinato le versioni vecchie dopo il caricamento delle nuove; l'utente: "non muovere cose se non te lo chiedo"). Caricare = solo aggiungere i file nuovi; le versioni vecchie restano dove sono (es. in "da correggere").
+
 Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trascrizione,
 adattamento, voce); montaggio, B-roll, musica ed export li fa l'utente in CapCut. Non lanciare
 `monta`/`musica`/`esporta` salvo richiesta esplicita.
