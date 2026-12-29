@@ -28,7 +28,7 @@ CFG = {
            'H5': ('I2_H5_a', 'I2_H5_b', 'taglio', None),
            'H9': ('W', None, 'allarme', None),
            'H10': (f'{BR}/insalata_iter2.mp4', 'I2_H10_b', 'taglio', None),
-           'H12': ('I2_H12_a', 'I2_H12_b', 'taglio', None)},
+           'H12': ('I2_H12_a2', 'I2_H12_b', 'taglio', None)},
 }
 RITAGLI = {'I1_H2_a': (130, 480, 820, 1440), 'I1_H3_a': (237, 770, 647, 1150), 'I1_H3_b': (0, 0, 960, 1707), 'I2_H12_a': (300, 560, 765, 1360)}
 MIN_HOOK = 4.5  # durata minima a schermo dell'hook (visual + titolo); la voce del body parte comunque subito
@@ -57,6 +57,19 @@ def togli_righe(f):
     return cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA)
 
 
+def una_inquadratura(fr, prima=False):
+    """Tiene una sola inquadratura della clip (niente cambi di scena dentro l'hook): quella iniziale se e' abbastanza lunga, se no la piu' lunga."""
+    tagli = [0]
+    for i in range(1, len(fr)):
+        a = cv2.resize(fr[i - 1], (54, 96)).astype(int); b = cv2.resize(fr[i], (54, 96)).astype(int)
+        if abs(a - b).mean() > 28: tagli.append(i)
+    tagli.append(len(fr))
+    pezzi = [(tagli[k], tagli[k + 1]) for k in range(len(tagli) - 1)]
+    if prima and pezzi[0][1] - pezzi[0][0] >= 30: a, b = pezzi[0]
+    else: a, b = max(pezzi, key=lambda x: x[1] - x[0])
+    return fr[a:b]
+
+
 def ricampiona(fr, n):
     return [fr[min(len(fr) - 1, int(j * len(fr) / n))] for j in range(n)]
 
@@ -81,11 +94,22 @@ def video(it, h, N):
         fr = ricampiona(leggi_clip(a), N)
     else:
         A = leggi_clip(a); B = leggi_clip(b)
+        if it == 'I2':  # Iter2: due inquadrature in tutto, con il tempo diviso in proporzione al materiale
+            A = una_inquadratura(A, prima=True); B = una_inquadratura(B)
+            na = min(int(round(N * len(A) / (len(A) + len(B)))), int(N * 0.6))
+            fr = ricampiona(A, na) + ricampiona(B, N - na)
+            for k in range(min(5, N - na)): fr[na + k] = zoom(fr[na + k], 1.10 - 0.02 * k)
+            return effetti(fr, eff, centro)
         na = min(len(A), int(round(N * (0.55 if 'insalata' in a else 0.5))))
         na = max(na, min(len(A), 36))
         fr = A[:na] + ricampiona(B, N - na) if len(B) < N - na else A[:na] + B[:N - na]
         for k in range(min(5, N - na)):  # piccolo colpo di zoom sul taglio
             fr[na + k] = zoom(fr[na + k], 1.10 - 0.02 * k)
+    return effetti(fr, eff, centro)
+
+
+def effetti(fr, eff, centro):
+    """Effetti sull'apertura dell'hook (indovinello, impatto, allarme, cerchio)."""
     rng = np.random.default_rng(3)
     if eff == 'indovinello':  # parte dal dettaglio ingrandito e si allarga in 1 s
         cx, cy = centro
@@ -158,7 +182,7 @@ def hook(it, h):
     # effetto sonoro sopra voce e musica
     eff = CFG[it][h][2]; wav = f'{TMP}/{it}_{h}.wav'
     if eff in SFX:
-        nome, t0 = SFX[eff]; vol_sfx = {'H9': -25.5, 'H1': -15, 'H2': -15}.get(h, -9)  # abbassati su richiesta: H9 -70% e poi -50%, H1 e H2 -50%
+        nome, t0 = SFX[eff]; vol_sfx = {'H9': -25.5, 'H1': -15, 'H2': -15, 'H3': -15}.get(h, -9)  # abbassati su richiesta: H9 -70% e poi -50%, H1 e H2 -50%
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', wav0, '-i', f'{HN}/sfx/{nome}.mp3', '-filter_complex',
                         f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol_sfx}dB,adelay={int(t0 * 1000)}|{int(t0 * 1000)}[s];'
                         f'[0:a][s]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', '-ar', '44100', '-ac', '2', wav], check=True)
