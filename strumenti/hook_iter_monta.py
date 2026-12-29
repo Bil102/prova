@@ -166,6 +166,7 @@ def hook(it, h):
     else:
         testo = dict(json.load(open('/home/user/prova/progetti/iter2_c588/voce/testi.json')))[h]
         subs = v.blocchi_sottotitoli(f'/home/user/prova/progetti/iter2_c588/voce/{h}_x1.32.mp3', testo)
+        subs = [(x, y, t.replace('diciotto', '18')) for x, y, t in subs]  # nei sottotitoli i numeri in cifre, come nel body
     ins = ['-i', noa, '-i', tp]; fc = ['[0:v][1:v]overlay=0:230[v0]']; prev = 'v0'
     for k, (a, b, t) in enumerate(subs):
         sp = f'{TMP}/{it}_{h}_s{k}.png'; hh = v.sottotitolo(t, sp); ins += ['-i', sp]
