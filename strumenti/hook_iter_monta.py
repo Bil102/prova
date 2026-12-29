@@ -24,13 +24,13 @@ CFG = {
            'H12': ('I1_H12_a', 'I1_H12_b', 'taglio', None)},
     'I2': {'H1': ('I2_H1_a', 'I2_H1_b', 'taglio', None),
            'H2': ('I2_H2_a', 'I2_H2_b', 'impatto', None),
-           'H3': ('I2_H3_a', 'I2_H3_b', 'indovinello', (560, 1000)),
-           'H5': ('I2_H5_a', 'I2_H5_b', 'taglio', None),
+           'H3': ('I2_H3_a3', 'I2_H3_b3', 'indovinello', (560, 1000)),
+           'H5': ('I2_H5_a', 'I2_H5_b3', 'taglio', None),
            'H9': ('W', None, 'allarme', None),
            'H10': (f'{BR}/insalata_iter2.mp4', 'I2_H10_b', 'taglio', None),
            'H12': ('I2_H12_a2', 'I2_H12_b', 'taglio', None)},
 }
-RITAGLI = {'I1_H2_a': (130, 480, 820, 1440), 'I1_H3_a': (237, 770, 647, 1150), 'I1_H3_b': (0, 0, 960, 1707), 'I2_H12_a': (300, 560, 765, 1360)}
+RITAGLI = {'I1_H1_a': (160, 0, 759, 1350), 'I1_H2_a': (130, 480, 820, 1440), 'I1_H3_a': (237, 770, 647, 1150), 'I1_H3_b': (0, 0, 960, 1707), 'I2_H12_a': (300, 560, 765, 1360)}
 MIN_HOOK = 4.5  # durata minima a schermo dell'hook (visual + titolo); la voce del body parte comunque subito
 TMP = f'{S}/c588w/hook_iter'; os.makedirs(TMP, exist_ok=True)
 
@@ -55,6 +55,9 @@ def togli_righe(f):
     if m.sum() == 0: return f
     m = cv2.dilate(m, np.ones((5, 9), np.uint8))
     return cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA)
+
+
+QUOTA_I2 = {'H2': 0.6, 'H3': 0.42}  # parte della prima clip (H2: la prima deve durare di piu', chiesto dall'utente)
 
 
 def una_inquadratura(fr, prima=False):
@@ -96,8 +99,9 @@ def video(it, h, N):
         A = leggi_clip(a); B = leggi_clip(b)
         if it == 'I2':  # Iter2: due inquadrature in tutto, con il tempo diviso in proporzione al materiale
             A = una_inquadratura(A, prima=True); B = una_inquadratura(B)
-            na = min(int(round(N * len(A) / (len(A) + len(B)))), int(N * 0.6))
-            fr = ricampiona(A, na) + ricampiona(B, N - na)
+            na = QUOTA_I2.get(h) and int(N * QUOTA_I2[h]) or max(int(N * 0.4), min(int(round(N * len(A) / (len(A) + len(B)))), int(N * 0.6)))
+            fa = ricampiona(A, na); fa = [zoom(f, 1 + 0.12 * k / max(1, na - 1)) for k, f in enumerate(fa)]  # lenta spinta in avanti: maschera il rallentatore
+            fr = fa + ricampiona(B, N - na)
             for k in range(min(5, N - na)): fr[na + k] = zoom(fr[na + k], 1.10 - 0.02 * k)
             return effetti(fr, eff, centro)
         na = min(len(A), int(round(N * (0.55 if 'insalata' in a else 0.5))))

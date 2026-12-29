@@ -111,7 +111,7 @@ TITOLI = {  # v2: titoli che aprono una domanda (approvati il 28/12/2026)
            'H5': (["PUZZA DI NUOVO DOPO 2 GIORNI?", "IL COLPEVOLE", "{NON È CHI PENSI}"], 'bianco_rossonero'),
            'H9': (["COSA SUCCEDE DAVVERO QUANDO", "METTI L'ACETO IN {LAVATRICE}"], 'fascia_sottile'),
            'H10': (["PERCHÉ NON DEVI TRATTARE", "LA LAVATRICE", "COME UN'{INSALATA}"], 'box_verde'),
-           'H12': (["SA ANCORA DI CANE BAGNATO?", "ECCO DOVE SI {NASCONDE}", "LA PUZZA"], 'barrato')},
+           'H12': (["QUESTO ERA IN UNA LAVATRICE", "~PULITA~ CON L'ACETO", "PERCHÉ? {TE LO DICO ALLA FINE}"], 'barrato')},
 }
 
 if __name__ == '__main__':
