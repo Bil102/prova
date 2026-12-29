@@ -158,9 +158,9 @@ def hook(it, h):
     # effetto sonoro sopra voce e musica
     eff = CFG[it][h][2]; wav = f'{TMP}/{it}_{h}.wav'
     if eff in SFX:
-        nome, t0 = SFX[eff]
+        nome, t0 = SFX[eff]; vol_sfx = -19.5 if h == 'H9' else -9  # H9: effetto abbassato del 70% (richiesta utente)
         subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', wav0, '-i', f'{HN}/sfx/{nome}.mp3', '-filter_complex',
-                        f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume=-9dB,adelay={int(t0 * 1000)}|{int(t0 * 1000)}[s];'
+                        f'[1:a]aresample=44100,aformat=channel_layouts=stereo,volume={vol_sfx}dB,adelay={int(t0 * 1000)}|{int(t0 * 1000)}[s];'
                         f'[0:a][s]amix=inputs=2:duration=first:normalize=0[a]', '-map', '[a]', '-ar', '44100', '-ac', '2', wav], check=True)
     else: subprocess.run(['cp', wav0, wav], check=True)
     return graf, wav, L, E
