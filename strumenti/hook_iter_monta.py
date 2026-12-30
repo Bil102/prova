@@ -22,7 +22,7 @@ CFG = {
            'H9': ('W', None, 'stop', None),
            'H10': (f'{BR}/insalata_iter1.mp4', 'I1_H10_b', 'taglio', None),
            'H12': ('I1_H12_a', 'I1_H12_b', 'taglio', None)},
-    'I2': {'H1': ('I2_H1_a', 'I2_H1_b', 'taglio', None),
+    'I2': {'H1': ('I2_H1_a', 'I2_H1_b2', 'taglio', None),
            'H2': ('I2_H2_a', 'I2_H2_b', 'impatto', None),
            'H3': ('I2_H3_a3', 'I2_H3_b3', 'indovinello', (560, 1000)),
            'H5': ('I2_H5_a', 'I2_H5_b3', 'taglio', None),
