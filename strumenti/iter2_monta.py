@@ -53,7 +53,7 @@ EDL = [
     (24.3, 29.0, [c(10, 0.0, 1.5), c(9, 1.0, 2.1)]),                  # il tecnico tirava fuori la melma
     (29.0, 34.5, [g(44), g(45), r(113)]),                             # ce l'ha anche la tua, non la vedi
     (34.5, 43.6, [c(51, 0.0, 3.0), x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # intercapedine, l'acqua ci passa
-    (43.6, 48.7, [m('snaptik_7469050745371757846_v3.mp4', 3.0, 3.0), g(51)]),   # ammorbidente, pellicola
+    (43.6, 48.7, [m('snaptik_7469050745371757846_v3.mp4', 3.0, 4.6)]),   # ammorbidente, pellicola
     (48.7, 52.3, [x('gatto', 2.0, 2.0), g(52)]),                      # peli degli animali, grasso della pelle
     (52.3, 56.3, [g(53), g(57)]),                                     # sebo che trattiene sapone e calcare (animazione)
     (56.3, 58.2, [cc(7, 3.2, 2.0)]),                                  # attaccati al cestello
@@ -81,31 +81,33 @@ EDL = [
     (158.9, 162.6, [m('R16_9m21_scatola_in_mano_IT.mp4', 0.3, 2.0), c(68, 0.0, 1.8)]),   # "Mi ha dato una scatola di capsule"
     (162.6, 164.8, [g(103), g(104)]),                                 # tre enzimi
     (164.8, 166.4, [c(48, 0.0, 1.6)]),                                # Primo, l'amilasi
-    (166.4, 175.6, [g(51), c(53, 0.0, 2.8), c(54, 0.0, 3.9)]),        # scioglie la pellicola, peli e calcare vengono via
+    (166.4, 175.6, [c(53, 0.0, 2.8), c(54, 0.0, 3.9), g(87)]),        # scioglie la pellicola, peli e calcare vengono via
     (175.6, 177.5, [c(50, 0.0, 1.9)]),                                # Secondo, la proteasi
     (177.5, 184.5, [c(52, 0.0, 2.1), g(60), g(105)]),                 # scompone i peli, cheratina
     (184.5, 189.0, [m(ACETO, 25.6, 2.0), m('corsia_detersivi_euro.mp4', 2.0, 2.0)]),     # niente nell'aceto o nelle pastiglie
     (189.0, 194.8, [c(54, 1.5, 2.4), g(85), g(86)]),  # la proteasi rompe i peli, risciacquati via
     (194.8, 196.5, [c(49, 0.0, 1.7)]),                                # Terzo, la lipasi
-    (196.5, 204.6, [g(53, 0, 1.5), g(78), g(80), c(53, 0.5, 2.3)]),   # grasso, batteri, l'odore smette di tornare
+    (196.5, 204.6, [g(53, 0, 1.5), g(78), g(80), g(36, 0, 1.5)]),   # grasso, batteri, l'odore smette di tornare
     (204.6, 209.4, [m('copy_231A6673-505C-430F-9406-B29CAA6A18E1.mov', 0.0, 2.0), g(109)]),   # i tre enzimi fanno il resto: la capsula nel cestello
     (209.4, 216.6, [g(84), g(85), g(86), g(87), g(88)]),              # schiuma ovunque, guarnizioni, scarico
     (216.6, 220.9, [x('industriale', 1.0, 2.5), c(65, 0.0, 1.8)]),    # la lavatrice peggiore del negozio, quella delle cucce
     (220.9, 224.1, [c(8, 0.0, 1.4)]),                                 # il tecnico due volte
     (224.1, 226.2, [(f'{HN}/body_acqua_nera.mp4', 0.0, 2.2)]),        # acqua NERA
-    (226.2, 230.9, [c(9, 0.0, 1.6), g(36)]),                          # tolto il pannello: sporco sparito
-    (230.9, 237.8, [g(36, 0, 1.0), g(95), c(69, 0.0, 2.5)]),  # sparito; una capsula ha fatto quello che...
-    (237.8, 246.8, [c(56, 0.0, 2.8), c(57, 0.0, 2.6), c(59, 0.0, 1.7)]),     # la consiglio a tutti i clienti: clienti con la scatola
-    (246.8, 254.2, [cc(14, 0.0, 3.0), c(58, 0.0, 2.2)]),                        # tre pastori tedeschi, cucce
-    (254.2, 264.0, [(f'{S}/dl_materiale/testimonial.mp4', 0.0, 2.3), c(60, 0.0, 3.5), g(100)]),  # la foto e il messaggio: prova sociale
-    (264.0, 271.0, [g(101), g(108)]),                         # husky, golden, labrador: il bucato torna a sapere di pulito
+    (226.2, 230.9, [g(95), g(36)]),                                   # tolto il pannello: sporco sparito (dream outcome)
+    (230.9, 237.8, [x('cestello_si_riempie', 5.0, 2.5), g(84, 0, 1.5), c(69, 0.0, 1.1), g(81)]),  # sparito; una capsula ha fatto quello che...
+    (237.8, 242.2, [('/tmp/claude-0/s/055295939840/scratchpad/dl_sp/social_proof_top.mp4', 0.0, 4.4)]),         # prova sociale: la clip migliore (collage di clienti)
+    (242.2, 246.8, [c(56, 0.0, 2.8), g(87)]),   # una sola clip UGC in piu', poi bucato pulito
+    (246.8, 254.2, [c(58, 0.0, 2.2), g(86), x('cestello_si_riempie', 8.0, 2.5)]),   # la signora dei pastori: cane e scatola, poi dream outcome
+    (254.2, 264.0, [g(85), g(101), g(95, 1.8, 1.8), g(88), g(36, 0.9, 0.9), x('cestello_si_riempie', 12.0, 3.0)]),          # foto e messaggio: cestelli puliti, asciugamani
+    (264.0, 271.0, [g(108), g(99), g(100)]),      # il bucato torna a sapere di pulito
     (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('broll_uomo_scatola_revive_IT.mp4', 0, 3.0)]),  # Rivaiv Dram, azienda italiana
-    (277.5, 287.2, [m('veo_scatola_in_mano_IT.mp4', 0, 4.0), c(70, 0.0, 2.0), m('R21_fila_scatole_revive_IT.mp4', 0, 1.1), c(63, 0.0, 2.0)]),
-    (287.2, 292.3, [c(67, 0.0, 2.0), g(84)]), # lavatrice mai pulita, due lavaggi
-    (292.3, 301.0, [c(71, 0.0, 2.0), c(66, 0.0, 2.0), m('tecnico_pastiglia_cestello_IT.mp4', 0.0, 4.0)]),  # sicura, fosse settiche, carica alto/frontale
-    (301.0, 305.4, [m('copy_231A6673-505C-430F-9406-B29CAA6A18E1.mov', 0.0, 2.0), g(82)]),   # nel cestello vuoto, lavaggio a caldo
-    (305.4, 313.6, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0), m('R06_cta_revive_IT.mp4', 0, 3.0)]),  # offerta 1+1 / 2+2, garanzia 60 giorni
-    (313.6, None, [m('R16_9m43_cta_finale_IT.mp4', 0, 4.0), g(116, 0, 3.9)]),   # usala, rimandala, link, mezzanotte (chiusura come la winner)
+    (277.5, 287.2, [m('broll_unboxing_revive_IT.mp4', 0, 3.0), g(104), g(103), m('R13_2m15_scatola_revive_apre_IT.mp4', 0, 2.0)]),  # i tre enzimi insieme
+    (287.2, 292.3, [g(83), g(84, 0.5, 1.3), x('cestello_si_riempie', 15.0, 2.5)]),  # lavatrice mai pulita, due lavaggi
+    (292.3, 301.0, [c(71, 0.0, 2.0), c(66, 0.0, 2.0), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), m('signora_legge_scatola_euro.mp4', 0, 2.0)]),  # sicura, carica alto/frontale
+    (301.0, 305.4, [g(109), g(82)]),     # nel cestello vuoto, lavaggio a caldo, te ne vai
+    (305.4, 311.8, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0)]),     # offerta 1+1 / 2+2, garanzia
+    (311.8, 314.3, [g(100)]),                                         # usala
+    (314.3, None, [m('R06_cta_revive_IT.mp4', 0, 8.1)]),              # una sola CTA finale (mai R16_9m43 ne' R12)
 ]
 
 
@@ -130,6 +132,9 @@ def mappa_tempi():
     return lambda t: float(np.interp(t, xs, ys))
 
 
+DURATE = {}
+
+
 def body_video(L):
     out = f'{TMP}/body_noa.mp4'
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', '30', '-i', '-',
@@ -143,7 +148,8 @@ def body_video(L):
         quote = [sh[2] / disp * n_tot for sh in shots]
         ns = [int(round(sum(quote[:i + 1]))) - int(round(sum(quote[:i]))) for i in range(len(shots))]
         for (src, t0, d, crop), n in zip(shots, ns):
-            dd = min(d, n / FPS)  # se c'e' piu' materiale del necessario si taglia, altrimenti si rallenta
+            disp_src = DURATE.setdefault(src, v.dur(src)) - t0 - 0.07  # mai oltre la fine della clip (se no l'immagine si ferma)
+            dd = max(0.2, min(d, n / FPS, disp_src))  # se c'e' piu' materiale del necessario si taglia, altrimenti si rallenta
             for f in leggi(src, t0, dd, n):
                 if crop: x0, y0, w0, h0 = crop; f = cv2.resize(f[y0:y0 + h0, x0:x0 + w0], (1080, 1920), interpolation=cv2.INTER_CUBIC)
                 p.stdin.write(f.tobytes())
@@ -203,12 +209,20 @@ def blocchi(w):
     return res
 
 
+SCHERMO = {'amilàsi': 'amilasi', 'proteàsi': 'proteasi', 'lipàsi': 'lipasi', 'Rivàiv Dram': 'Revive Drum', 'Rivàiv': 'Revive', 'cìclo': 'ciclo', 'bìofilm': 'biofilm'}
+def schermo(t):
+    """Nei sottotitoli si scrive normale: gli accenti servono solo alla voce di ElevenLabs."""
+    for a, b in SCHERMO.items(): t = t.replace(a, b).replace(a.capitalize(), b.capitalize())
+    return t
+
+
 def sottotitoli(video, subs, out):
     """Sottotitoli in un solo passaggio: una traccia di PNG trasparenti (concat con durate) sovrapposta al video."""
     from PIL import Image
     vuoto = f'{TMP}/s_vuoto.png'; Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)).save(vuoto)
     righe, t = [], 0.0
     for q, (a, bb, tx) in enumerate(subs):
+        tx = schermo(tx)
         sp = f'{TMP}/s_{q}.png'; hh = v.sottotitolo(tx, sp)
         im = Image.open(sp); full = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); full.alpha_composite(im, (0, 1196 - hh // 2)); full.save(sp)
         if a > t: righe += [f"file '{vuoto}'", f'duration {a - t:.3f}']

@@ -94,6 +94,13 @@ Quando l'utente fornisce il video pulito (senza sottotitoli), oltre a quanto chi
 - Scatola del concorrente in mano a persone, se non adattabile bene → sostituire l'inquadratura con
   una foto del nostro prodotto (`risorse/prodotto/`).
 - CTA finale del concorrente → sostituirla con una delle nostre CTA (`risorse/cta/`).
+- **Struttura del body (Iter2 C588, 30/12/2026):** le clip seguono le fasi emotive del cliente. Prima del nome del prodotto
+  nello script niente scatole, capsule, enzimi in azione o cestelli puliti. Dopo il prodotto solo dream outcome (cestelli
+  splendenti, gente contenta che annusa il bucato), mai più cestelli sporchi. Prova sociale: poche clip (la migliore è il
+  collage di clienti `social_proof_top.mp4`, Drive 1TqAaqp6tH0Y_Sfomq4qacdT0GoYUKxeF, + al massimo 1-2 altre). Non serve
+  seguire lo script alla lettera. **Una sola CTA alla fine**; mai `R16_9m43_cta_finale_IT.mp4` né `R12_cta_*` (scatola
+  inglese "Ultra"). Niente clip con un tecnico che parla se il tecnico non è nominato. Mai far fermare una clip (materiale
+  troppo corto = fermo immagine).
 - **Montaggi dell'utente: controllare sempre le scatole dei concorrenti** (22/12/2026). A volte restano
   pochi fotogrammi per tagli imprecisi: segnalarli all'utente (o toglierli tenendo fermo il fotogramma
   buono accanto, se chiede di sistemare). **Prime Drum (PrimeDrum, packaging viola/blu tipo
