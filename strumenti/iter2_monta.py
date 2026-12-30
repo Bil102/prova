@@ -52,7 +52,7 @@ EDL = [
     (9.2, 13.4, [(WA, 7.75, 3.6)]),                                   # "Guarda cosa esce..." (fino a 11.35: poi nella winner compare Marco)
     (13.4, 14.5, [cc(6, 0.9, 1.1)]),                                  # "dietro il cestello"
     (14.5, 16.6, [x('centrifuga', 1.0, 2.0)]),                        # "Prima di dirti che la tua e' a posto"
-    (16.6, 24.3, [x('lavanderia_fila', 6.0, 1.3), x('uomo_carica', 4.0, 1.3), x('cestello_gira', 8.0, 1.1), x('donna_aspetta_lavanderia', 1.0, 1.2), x('uomo_cesto', 3.0, 1.4), (f'{LAV}/lav_coperta_cane.mp4', 0.8, 1.4)]),  # Giulia, la lavanderia: tagli rapidi (~1,3 s), non due clip lente
+    (16.6, 24.3, [cc(18, 0.5, 2.4, (230, 0, 619, 1100)), cc(55, 1.2, 2.4), cc(2, 1.0, 1.5, (200, 120, 620, 1100)), cc(18, 4.0, 1.4, (230, 0, 619, 1100))]),  # Giulia e la lavanderia: si resta nel PROBLEMA (disgusto), coperte sporche, chi annusa e fa smorfie, melma, acqua marrone
     (24.3, 29.0, [c(10, 0.0, 1.5), c(9, 1.0, 2.1)]),                  # il tecnico tirava fuori la melma
     (29.0, 34.5, [g(44), g(45), r(113)]),                             # ce l'ha anche la tua, non la vedi
     (34.5, 43.6, [cc(51, 0.0, 3.0, (40, 71, 1000, 1778)), x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # intercapedine, l'acqua ci passa
