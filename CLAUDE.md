@@ -16,6 +16,8 @@ Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trasc
 adattamento, voce); montaggio, B-roll, musica ed export li fa l'utente in CapCut. Non lanciare
 `monta`/`musica`/`esporta` salvo richiesta esplicita.
 
+**Formazione Editing V2 (Filicom):** sintesi in `riferimenti/formazione_editing_v2.md` (ritmo clip, zone emotive, hook, sottotitoli, CTA). Leggerla prima di montare un body o degli hook.
+
 ## Variazioni e iterazioni (Var / Iter) — dal 23/12/2026
 Oltre alle traduzioni, l'utente porta anche Var e Iter di una winner. Per queste vale
 @regole_variazioni_iterazioni.md (una variabile alla volta, comanda la winner, si parte dal file della
