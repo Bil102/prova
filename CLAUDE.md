@@ -101,7 +101,7 @@ Quando l'utente fornisce il video pulito (senza sottotitoli), oltre a quanto chi
   splendenti, gente contenta che annusa il bucato), mai più cestelli sporchi. Prova sociale: poche clip (la migliore è il
   collage di clienti `social_proof_top.mp4`, Drive 1TqAaqp6tH0Y_Sfomq4qacdT0GoYUKxeF, + al massimo 1-2 altre). Non serve
   seguire lo script alla lettera. **Una sola CTA alla fine**; mai `R16_9m43_cta_finale_IT.mp4`, `R06_cta_revive_IT.mp4` né `R12_cta_*` (scatola
-  inglese "Ultra"): CTA da `strumenti/cta_revive.py`. Mai `broll_uomo_scatola_revive_IT` né `veo_scatola_in_mano_IT` (uomo che parla),
+  inglese "Ultra"): CTA finale: `cta_scatola_compra2_2gratis.mp4` (Drive 1ZchxEKeg9tVe1eUWWPDWhu2F4sruvgy6, scelta dall'utente 30/12; la mia `cta_revive.py` bocciata). Dream outcome: cartella Drive 10jA_mJDMsRUwhjk3pUa8LNpz629XFRJf (cestelli puliti, schiuma, capsule; gdown non va, scaricare col connettore Drive). La signora che annusa l'asciugamano (GB R05) al massimo una volta. Mai `broll_uomo_scatola_revive_IT` né `veo_scatola_in_mano_IT` (uomo che parla),
   mai clip di supermercato dopo che il prodotto è presentato, B-roll AI non richiesti nel body: proporli e chiedere (l'insalata nel body di Iter2 C588 l'utente l'ha tenuta, 30/12). Niente clip con un tecnico che parla se il tecnico non è nominato. Mai far fermare una clip (materiale
   troppo corto = fermo immagine).
 - **Montaggi dell'utente: controllare sempre le scatole dei concorrenti** (22/12/2026). A volte restano

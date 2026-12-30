@@ -28,6 +28,9 @@ def g(i, a=0, d=None):  # inquadratura del GB R05 pulito (eventualmente una part
 def r(i, a=0, d=None):
     s, e = SH[f'r{i}']; return (R20, s + a, (d or (e - s - a)))
 def m(nome, a, d): return (f'{MAT}/{nome}', a, d)
+DR = '/tmp/claude-0/s/055295939840/scratchpad/dl_dream'  # cartella Drive dream outcome dell'utente (10jA_mJD...)
+def dr(nome, a, d): return (f'{DR}/{nome}.mp4', a, d)
+LAV = '/home/user/prova/progetti/iter2_c588/broll'
 def b(nome, a, d): return (f'{BR}/{nome}.mp4', a, d)
 MIX = f'{S}/mixkit/clip'
 def x(nome, a, d): return (f'{MIX}/{nome}.mp4', a, d)  # clip Mixkit (vere, licenza gratuita)
@@ -60,7 +63,7 @@ EDL = [
     (58.2, 61.8, [x('gira_panni_sporchi', 2.0, 1.8), r(134)]),        # l'acqua riporta pezzetti sulla tua roba: zoom sui germi nel tessuto
     (61.8, 65.6, [cc(40, 2.0, 1.6, (230, 420, 560, 996)), g(96, 0, 1.6)]),  # maglietta, vestiti, asciugamani: chi annusa e si disgusta                                 # maglietta, vestiti, asciugamani: mamma annusa, disgustata
     (65.6, 70.2, [g(93), g(96, 1.0, 1.2), cc(5, 0.35, 0.75)]),                             # odore acido di muffa che non riesci a togliere
-    (70.2, 74.7, [g(97), cc(1, 0.0, 2.4, (194, 0, 692, 1230))]),                                     # non e' colpa tua, e' la lavatrice
+    (70.2, 74.7, [g(97), cc(1, 0.0, 2.4, (230, 10, 664, 1180))]),                                     # non e' colpa tua, e' la lavatrice
     (74.7, 77.0, [g(94)]),                                            # la parte che ti dara' fastidio
     (77.0, 84.5, [m('corsia_detersivi_euro.mp4', 0, 2.0), x('lavanderia_fila', 0.5, 2.5), x('carica_panni', 8.0, 2.8)]),  # provate tutte, 12 lavatrici
     (84.5, 86.4, [m(ACETO, 38.2, 1.4)]),                              # l'aceto e' il piu' famoso
@@ -76,7 +79,7 @@ EDL = [
     (139.8, 142.3, [x('lavanderia_fila', 10.0, 2.5)]),                # oppure l'unica cosa che lo scioglie da sola (ancora niente prodotto)
     (142.3, 149.7, [x('ragazza_carica', 10.0, 3.6), x('donna_aspetta_lavanderia', 6.0, 3.6)]),  # la cliente del sabato con le coperte dei cani
     (149.7, 156.5, [g(99), g(101)]),                                  # l'ho incontrata, la sua lavatrice non puzzava piu'
-    (156.5, 158.9, [g(89)]),                                          # le ho chiesto cosa ci avesse fatto passare
+    (156.5, 158.9, [(f'{LAV}/lav_consiglio.mp4', 0.5, 2.4)]),                                          # le ho chiesto cosa ci avesse fatto passare
     # --- da qui il prodotto ---
     (158.9, 162.6, [m('R16_9m21_scatola_in_mano_IT.mp4', 0.3, 2.0), c(68, 0.0, 1.8)]),   # "Mi ha dato una scatola di capsule"
     (162.6, 164.8, [g(103), g(104)]),                                 # tre enzimi
@@ -97,17 +100,17 @@ EDL = [
     (230.9, 237.8, [x('cestello_si_riempie', 5.0, 2.5), g(84, 0, 1.5), c(69, 0.0, 1.1), g(81)]),  # sparito; una capsula ha fatto quello che...
     (237.8, 242.2, [('/tmp/claude-0/s/055295939840/scratchpad/dl_sp/social_proof_top.mp4', 0.0, 4.4)]),         # prova sociale: la clip migliore (collage di clienti)
     (242.2, 246.8, [c(56, 0.0, 2.8), g(87)]),   # una sola clip UGC in piu', poi bucato pulito
-    (246.8, 254.2, [c(58, 0.0, 2.2), g(86), x('cestello_si_riempie', 8.0, 2.5)]),   # la signora dei pastori: cane e scatola, poi dream outcome
-    (254.2, 264.0, [g(85), g(101), g(95, 1.8, 1.8), g(88), g(36, 0.9, 0.9), x('cestello_si_riempie', 12.0, 3.0)]),          # foto e messaggio: cestelli puliti, asciugamani
-    (264.0, 271.0, [g(108), g(99), g(100)]),      # il bucato torna a sapere di pulito
+    (246.8, 254.2, [c(58, 0.0, 2.2), dr('schiuma_azzurra_carica_alto', 0.0, 2.6), g(86)]),   # la signora dei pastori: cane e scatola, poi dream outcome
+    (254.2, 263.98, [dr('cestello_pulito_lucido', 0.0, 1.5), (f'{LAV}/lav_coperta_cane.mp4', 0.5, 4.0), (f'{DR}/chat_pastori.mp4', 0.0, 3.8)]),          # foto e messaggio: cestelli puliti, asciugamani
+    (263.98, 271.0, [dr('cestello_gira_lavatrice_blu', 0.0, 1.1), dr('cestello_vuoto_gira_acqua', 1.0, 2.2), g(100), dr('schiuma_nel_cestello', 0.3, 1.6)]),      # il bucato torna a sapere di pulito
     (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('R21_2m30_2_pila_lavanderia_IT.mp4', 0, 2.1), m('broll_fila_scatole_lavanderia_IT.mp4', 0, 2.3)]),  # Rivaiv Dram, azienda italiana
     (277.5, 287.2, [m('broll_unboxing_revive_IT.mp4', 0, 3.0), g(104), g(103), m('R13_2m15_scatola_revive_apre_IT.mp4', 0, 2.0)]),  # i tre enzimi insieme
-    (287.2, 292.3, [g(83), g(84, 0.5, 1.3), x('cestello_si_riempie', 15.0, 2.5)]),  # lavatrice mai pulita, due lavaggi
-    (292.3, 301.0, [m('R21_2m33_4_piedistallo_IT.mp4', 0, 1.6), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), g(95), x('cestello_si_riempie', 12.0, 3.0)]),  # sicura, carica alto/frontale
+    (287.2, 292.3, [dr('schiuma_pulisce_guarnizione_e_cassetto', 0.0, 1.5), g(84, 0.5, 1.3), dr('tubo_pulito_acqua_blu', 0.0, 0.6), g(83)]),  # lavatrice mai pulita, due lavaggi
+    (292.3, 301.0, [m('R21_2m33_4_piedistallo_IT.mp4', 0, 1.6), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), g(95), dr('animazione_lavatrice_trasparente_pulita', 0.0, 1.95)]),  # sicura, carica alto/frontale
     (301.0, 305.4, [g(109), g(82)]),     # nel cestello vuoto, lavaggio a caldo, te ne vai
-    (305.4, 311.8, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0)]),     # offerta 1+1 / 2+2, garanzia
-    (311.8, 314.3, [g(100)]),                                         # usala
-    (314.3, None, [('/tmp/claude-0/s/055295939840/scratchpad/c588w/cta_nuova.mp4', 0, 8.4)]),  # CTA nuova (strumenti/cta_revive.py); mai R06_cta, R16_9m43, R12_cta
+    (305.4, 310.4, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0)]),     # offerta 1+1 / 2+2
+    (310.4, 317.0, [dr('cestello_vuoto_gira_acqua', 4.0, 2.4), dr('schiuma_nel_cestello', 1.0, 2.0), dr('cestello_pulito_lucido', 0.0, 1.5)]),  # garanzia, usala
+    (317.0, None, [dr('cta_scatola_compra2_2gratis', 0.0, 4.5)]),  # CTA scelta dall'utente (Drive 1ZchxEKe...); mai R06_cta, R16_9m43, R12_cta
 ]
 
 
