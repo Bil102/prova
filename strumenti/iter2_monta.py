@@ -101,7 +101,7 @@ EDL = [
     (237.8, 242.2, [('/tmp/claude-0/s/055295939840/scratchpad/dl_sp/social_proof_top.mp4', 0.0, 4.4)]),         # prova sociale: la clip migliore (collage di clienti)
     (242.2, 246.8, [c(56, 0.0, 2.8), g(87)]),   # una sola clip UGC in piu', poi bucato pulito
     (246.8, 254.2, [c(58, 0.0, 2.2), dr('schiuma_azzurra_carica_alto', 0.0, 2.6), g(86)]),   # la signora dei pastori: cane e scatola, poi dream outcome
-    (254.2, 263.98, [dr('cestello_pulito_lucido', 0.0, 1.5), (f'{LAV}/lav_coperta_cane.mp4', 0.5, 4.0), (f'{DR}/chat_pastori.mp4', 0.0, 3.8)]),          # foto e messaggio: cestelli puliti, asciugamani
+    (254.2, 263.98, [dr('cestello_pulito_lucido', 0.0, 1.5), (f'{DR}/bambini_coperta_pastore.mp4', 0.0, 3.45), (f'{DR}/chat_pastori.mp4', 0.0, 3.8)]),          # foto e messaggio: cestelli puliti, asciugamani
     (263.98, 271.0, [dr('cestello_gira_lavatrice_blu', 0.0, 1.1), dr('cestello_vuoto_gira_acqua', 1.0, 2.2), g(100), dr('schiuma_nel_cestello', 0.3, 1.6)]),      # il bucato torna a sapere di pulito
     (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('R21_2m30_2_pila_lavanderia_IT.mp4', 0, 2.1), m('broll_fila_scatole_lavanderia_IT.mp4', 0, 2.3)]),  # Rivaiv Dram, azienda italiana
     (277.5, 287.2, [m('broll_unboxing_revive_IT.mp4', 0, 3.0), g(104), g(103), m('R13_2m15_scatola_revive_apre_IT.mp4', 0, 2.0)]),  # i tre enzimi insieme
@@ -219,6 +219,9 @@ def schermo(t):
     return t
 
 
+CTA_T = 317.0  # inizio della CTA finale nel body (vedi EDL)
+
+
 def sottotitoli(video, subs, out):
     """Sottotitoli in un solo passaggio: una traccia di PNG trasparenti (concat con durate) sovrapposta al video."""
     from PIL import Image
@@ -227,7 +230,8 @@ def sottotitoli(video, subs, out):
     for q, (a, bb, tx) in enumerate(subs):
         tx = schermo(tx)
         sp = f'{TMP}/s_{q}.png'; hh = v.sottotitolo(tx, sp)
-        im = Image.open(sp); full = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); full.alpha_composite(im, (0, 1196 - hh // 2)); full.save(sp)
+        im = Image.open(sp); full = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); yc = 200 if a >= CTA_T - 0.05 else 1196  # sulla CTA finale in alto, per non coprire le scritte della scatola
+        full.alpha_composite(im, (0, yc - hh // 2)); full.save(sp)
         if a > t: righe += [f"file '{vuoto}'", f'duration {a - t:.3f}']
         righe += [f"file '{sp}'", f'duration {bb - max(a, t):.3f}']; t = bb
     righe += [f"file '{vuoto}'", 'duration 1.0', f"file '{vuoto}'"]
