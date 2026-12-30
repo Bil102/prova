@@ -100,8 +100,9 @@ Quando l'utente fornisce il video pulito (senza sottotitoli), oltre a quanto chi
   nello script niente scatole, capsule, enzimi in azione o cestelli puliti. Dopo il prodotto solo dream outcome (cestelli
   splendenti, gente contenta che annusa il bucato), mai più cestelli sporchi. Prova sociale: poche clip (la migliore è il
   collage di clienti `social_proof_top.mp4`, Drive 1TqAaqp6tH0Y_Sfomq4qacdT0GoYUKxeF, + al massimo 1-2 altre). Non serve
-  seguire lo script alla lettera. **Una sola CTA alla fine**; mai `R16_9m43_cta_finale_IT.mp4` né `R12_cta_*` (scatola
-  inglese "Ultra"). Niente clip con un tecnico che parla se il tecnico non è nominato. Mai far fermare una clip (materiale
+  seguire lo script alla lettera. **Una sola CTA alla fine**; mai `R16_9m43_cta_finale_IT.mp4`, `R06_cta_revive_IT.mp4` né `R12_cta_*` (scatola
+  inglese "Ultra"): CTA da `strumenti/cta_revive.py`. Mai `broll_uomo_scatola_revive_IT` né `veo_scatola_in_mano_IT` (uomo che parla),
+  mai clip di supermercato dopo che il prodotto è presentato, mai B-roll AI (es. insalata) non richiesti nel body. Niente clip con un tecnico che parla se il tecnico non è nominato. Mai far fermare una clip (materiale
   troppo corto = fermo immagine).
 - **Montaggi dell'utente: controllare sempre le scatole dei concorrenti** (22/12/2026). A volte restano
   pochi fotogrammi per tagli imprecisi: segnalarli all'utente (o toglierli tenendo fermo il fotogramma

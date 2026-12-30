@@ -52,7 +52,7 @@ EDL = [
     (16.6, 24.3, [x('lavanderia_fila', 6.0, 3.5), x('donna_aspetta_lavanderia', 1.0, 3.6)]),  # Giulia, la lavanderia
     (24.3, 29.0, [c(10, 0.0, 1.5), c(9, 1.0, 2.1)]),                  # il tecnico tirava fuori la melma
     (29.0, 34.5, [g(44), g(45), r(113)]),                             # ce l'ha anche la tua, non la vedi
-    (34.5, 43.6, [c(51, 0.0, 3.0), x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # intercapedine, l'acqua ci passa
+    (34.5, 43.6, [cc(51, 0.0, 3.0, (40, 71, 1000, 1778)), x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # intercapedine, l'acqua ci passa
     (43.6, 48.7, [m('snaptik_7469050745371757846_v3.mp4', 3.0, 4.6)]),   # ammorbidente, pellicola
     (48.7, 52.3, [x('gatto', 2.0, 2.0), g(52)]),                      # peli degli animali, grasso della pelle
     (52.3, 56.3, [g(53), g(57)]),                                     # sebo che trattiene sapone e calcare (animazione)
@@ -81,11 +81,11 @@ EDL = [
     (158.9, 162.6, [m('R16_9m21_scatola_in_mano_IT.mp4', 0.3, 2.0), c(68, 0.0, 1.8)]),   # "Mi ha dato una scatola di capsule"
     (162.6, 164.8, [g(103), g(104)]),                                 # tre enzimi
     (164.8, 166.4, [c(48, 0.0, 1.6)]),                                # Primo, l'amilasi
-    (166.4, 175.6, [c(53, 0.0, 2.8), c(54, 0.0, 3.9), g(87)]),        # scioglie la pellicola, peli e calcare vengono via
+    (166.4, 175.6, [cc(53, 0.0, 2.8, (40, 71, 1000, 1778)), cc(54, 0.0, 3.9, (40, 71, 1000, 1778)), g(87)]),        # scioglie la pellicola, peli e calcare vengono via
     (175.6, 177.5, [c(50, 0.0, 1.9)]),                                # Secondo, la proteasi
-    (177.5, 184.5, [c(52, 0.0, 2.1), g(60), g(105)]),                 # scompone i peli, cheratina
+    (177.5, 184.5, [cc(52, 0.0, 2.1, (40, 71, 1000, 1778)), g(60), g(105)]),                 # scompone i peli, cheratina
     (184.5, 189.0, [m(ACETO, 25.6, 2.0), m('signora_carrello_euro.mp4', 0.4, 2.0)]),     # niente nell'aceto o nelle pastiglie
-    (189.0, 194.8, [c(54, 1.5, 2.4), g(85), g(86)]),  # la proteasi rompe i peli, risciacquati via
+    (189.0, 194.8, [cc(54, 1.5, 2.4, (40, 71, 1000, 1778)), g(85), g(86)]),  # la proteasi rompe i peli, risciacquati via
     (194.8, 196.5, [c(49, 0.0, 1.7)]),                                # Terzo, la lipasi
     (196.5, 204.6, [g(53, 0, 1.5), g(78), g(80), g(36, 0, 1.5)]),   # grasso, batteri, l'odore smette di tornare
     (204.6, 209.4, [m('copy_231A6673-505C-430F-9406-B29CAA6A18E1.mov', 0.0, 2.0), g(109)]),   # i tre enzimi fanno il resto: la capsula nel cestello
@@ -100,14 +100,14 @@ EDL = [
     (246.8, 254.2, [c(58, 0.0, 2.2), g(86), x('cestello_si_riempie', 8.0, 2.5)]),   # la signora dei pastori: cane e scatola, poi dream outcome
     (254.2, 264.0, [g(85), g(101), g(95, 1.8, 1.8), g(88), g(36, 0.9, 0.9), x('cestello_si_riempie', 12.0, 3.0)]),          # foto e messaggio: cestelli puliti, asciugamani
     (264.0, 271.0, [g(108), g(99), g(100)]),      # il bucato torna a sapere di pulito
-    (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('broll_uomo_scatola_revive_IT.mp4', 0, 3.0)]),  # Rivaiv Dram, azienda italiana
+    (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('R21_2m30_2_pila_lavanderia_IT.mp4', 0, 2.1), m('broll_fila_scatole_lavanderia_IT.mp4', 0, 2.3)]),  # Rivaiv Dram, azienda italiana
     (277.5, 287.2, [m('broll_unboxing_revive_IT.mp4', 0, 3.0), g(104), g(103), m('R13_2m15_scatola_revive_apre_IT.mp4', 0, 2.0)]),  # i tre enzimi insieme
     (287.2, 292.3, [g(83), g(84, 0.5, 1.3), x('cestello_si_riempie', 15.0, 2.5)]),  # lavatrice mai pulita, due lavaggi
-    (292.3, 301.0, [c(71, 0.0, 2.0), c(66, 0.0, 2.0), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), m('signora_legge_scatola_euro.mp4', 0, 2.0)]),  # sicura, carica alto/frontale
+    (292.3, 301.0, [m('R21_2m33_4_piedistallo_IT.mp4', 0, 1.6), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), g(95), x('cestello_si_riempie', 12.0, 3.0)]),  # sicura, carica alto/frontale
     (301.0, 305.4, [g(109), g(82)]),     # nel cestello vuoto, lavaggio a caldo, te ne vai
     (305.4, 311.8, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0)]),     # offerta 1+1 / 2+2, garanzia
     (311.8, 314.3, [g(100)]),                                         # usala
-    (314.3, None, [m('R06_cta_revive_IT.mp4', 0, 8.1)]),              # una sola CTA finale (mai R16_9m43 ne' R12)
+    (314.3, None, [('/tmp/claude-0/s/055295939840/scratchpad/c588w/cta_nuova.mp4', 0, 8.4)]),  # CTA nuova (strumenti/cta_revive.py); mai R06_cta, R16_9m43, R12_cta
 ]
 
 
