@@ -100,16 +100,16 @@ EDL = [
     (230.9, 237.8, [x('cestello_si_riempie', 5.0, 2.5), g(84, 0, 1.5), c(69, 0.0, 1.1), g(81)]),  # sparito; una capsula ha fatto quello che...
     (237.8, 242.2, [('/tmp/claude-0/s/055295939840/scratchpad/dl_sp/social_proof_top.mp4', 0.0, 4.4)]),         # prova sociale: la clip migliore (collage di clienti)
     (242.2, 246.8, [c(56, 0.0, 2.8), g(87)]),   # una sola clip UGC in piu', poi bucato pulito
-    (246.8, 254.2, [c(58, 0.0, 2.2), dr('schiuma_azzurra_carica_alto', 0.0, 2.6), g(86)]),   # la signora dei pastori: cane e scatola, poi dream outcome
+    (246.8, 254.2, [c(58, 0.0, 2.2), x('cestello_si_riempie', 2.0, 2.6), x('panni_in_lavatrice', 3.0, 2.6)]),   # la signora dei pastori: cane e scatola, poi dream outcome
     (254.2, 263.98, [dr('cestello_pulito_lucido', 0.0, 1.5), (f'{DR}/bambini_coperta_pastore.mp4', 0.0, 3.45), (f'{DR}/chat_pastori.mp4', 0.0, 3.8)]),          # foto e messaggio: cestelli puliti, asciugamani
-    (263.98, 271.0, [dr('cestello_gira_lavatrice_blu', 0.0, 1.1), dr('cestello_vuoto_gira_acqua', 1.0, 2.2), g(100), dr('schiuma_nel_cestello', 0.3, 1.6)]),      # il bucato torna a sapere di pulito
+    (263.98, 271.0, [dr('brilla_lucido', 0.0, 1.5), g(84, 0.0, 1.4), g(100), x('cestello_si_riempie', 12.0, 1.6)]),      # il bucato torna a sapere di pulito
     (271.0, 277.5, [m('broll_pila_scatole_revive_IT.mp4', 0, 3.0), m('R21_2m30_2_pila_lavanderia_IT.mp4', 0, 2.1), m('broll_fila_scatole_lavanderia_IT.mp4', 0, 2.3)]),  # Rivaiv Dram, azienda italiana
     (277.5, 287.2, [m('broll_unboxing_revive_IT.mp4', 0, 3.0), g(104), g(103), m('R13_2m15_scatola_revive_apre_IT.mp4', 0, 2.0)]),  # i tre enzimi insieme
-    (287.2, 292.3, [dr('schiuma_pulisce_guarnizione_e_cassetto', 0.0, 1.5), g(84, 0.5, 1.3), dr('tubo_pulito_acqua_blu', 0.0, 0.6), g(83)]),  # lavatrice mai pulita, due lavaggi
-    (292.3, 301.0, [m('R21_2m33_4_piedistallo_IT.mp4', 0, 1.6), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), g(95), dr('animazione_lavatrice_trasparente_pulita', 0.0, 1.95)]),  # sicura, carica alto/frontale
+    (287.2, 292.3, [dr('brilla_capsula_lanciata', 0.0, 0.9), dr('capsula_nel_cestello_mano', 0.0, 1.6), dr('tubo_pulito_acqua_blu', 0.0, 0.6), dr('brilla_lucido_spec', 0.0, 1.5)]),  # lavatrice mai pulita, due lavaggi
+    (292.3, 301.0, [m('R21_2m33_4_piedistallo_IT.mp4', 0, 1.6), m('R21_2m29_1_scatola_in_mano_IT.mp4', 0, 1.0), dr('brilla_capsula_vuoto', 0.6, 1.4), dr('animazione_lavatrice_trasparente_pulita', 0.0, 1.95)]),  # sicura, carica alto/frontale
     (301.0, 305.4, [g(109), g(82)]),     # nel cestello vuoto, lavaggio a caldo, te ne vai
     (305.4, 310.4, [m('R16_9m26_quattro_scatole_offerta_IT.mp4', 0, 5.0)]),     # offerta 1+1 / 2+2
-    (310.4, 317.0, [dr('cestello_vuoto_gira_acqua', 4.0, 2.4), dr('schiuma_nel_cestello', 1.0, 2.0), dr('cestello_pulito_lucido', 0.0, 1.5)]),  # garanzia, usala
+    (310.4, 317.0, [dr('brilla_capsula_vuoto', 0.0, 2.0), g(101), dr('brilla_lucido', 0.0, 1.5)]),  # garanzia, usala
     (317.0, None, [dr('cta_scatola_compra2_2gratis', 0.0, 4.5)]),  # CTA scelta dall'utente (Drive 1ZchxEKe...); mai R06_cta, R16_9m43, R12_cta
 ]
 
