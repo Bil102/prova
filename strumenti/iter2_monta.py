@@ -84,7 +84,7 @@ EDL = [
     (166.4, 175.6, [c(53, 0.0, 2.8), c(54, 0.0, 3.9), g(87)]),        # scioglie la pellicola, peli e calcare vengono via
     (175.6, 177.5, [c(50, 0.0, 1.9)]),                                # Secondo, la proteasi
     (177.5, 184.5, [c(52, 0.0, 2.1), g(60), g(105)]),                 # scompone i peli, cheratina
-    (184.5, 189.0, [m(ACETO, 25.6, 2.0), m('corsia_detersivi_euro.mp4', 2.0, 2.0)]),     # niente nell'aceto o nelle pastiglie
+    (184.5, 189.0, [m(ACETO, 25.6, 2.0), m('signora_carrello_euro.mp4', 0.4, 2.0)]),     # niente nell'aceto o nelle pastiglie
     (189.0, 194.8, [c(54, 1.5, 2.4), g(85), g(86)]),  # la proteasi rompe i peli, risciacquati via
     (194.8, 196.5, [c(49, 0.0, 1.7)]),                                # Terzo, la lipasi
     (196.5, 204.6, [g(53, 0, 1.5), g(78), g(80), g(36, 0, 1.5)]),   # grasso, batteri, l'odore smette di tornare
