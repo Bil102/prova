@@ -52,7 +52,7 @@ EDL = [
     (9.2, 13.4, [(WA, 7.75, 3.6)]),                                   # "Guarda cosa esce..." (fino a 11.35: poi nella winner compare Marco)
     (13.4, 14.5, [cc(6, 0.9, 1.1)]),                                  # "dietro il cestello"
     (14.5, 16.6, [x('centrifuga', 1.0, 2.0)]),                        # "Prima di dirti che la tua e' a posto"
-    (16.6, 24.3, [cc(18, 0.5, 2.4, (230, 0, 619, 1100)), cc(55, 1.0, 2.75), cc(18, 3.3, 1.15, (230, 0, 619, 1100)), cc(18, 4.6, 1.4, (230, 0, 619, 1100))]),  # Giulia e la lavanderia: si resta nel PROBLEMA (disgusto), coperte sporche, chi annusa e fa smorfie, melma, acqua marrone
+    (16.6, 24.3, [x('lavanderia_fila', 3.0, 2.4), cc(55, 1.0, 2.75), b('lav_coperta_cane', 0.0, 2.55)]),  # Giulia e la lavanderia: si resta nel PROBLEMA (disgusto), coperte sporche, chi annusa e fa smorfie, melma, acqua marrone
     (24.3, 29.0, [c(10, 0.0, 1.5), c(9, 1.0, 2.1)]),                  # il tecnico tirava fuori la melma
     (29.0, 34.5, [g(44), g(45), r(113)]),                             # ce l'ha anche la tua, non la vedi
     (34.5, 43.6, [cc(51, 0.0, 3.0, (40, 71, 1000, 1778)), x('cestello_si_riempie', 2.0, 1.8), g(48), x('gira_panni_sporchi', 12.0, 2.0)]),  # intercapedine, l'acqua ci passa
