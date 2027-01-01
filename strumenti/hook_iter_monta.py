@@ -25,7 +25,7 @@ CFG = {
     'I2': {'H1': ('I2_H1_a', 'I2_H1_b2', 'taglio', None),
            'H2': ('I2_H2_a', 'I2_H2_b', 'impatto', None),
            'H3': ('I2_H3_a3', 'I2_H3_b3', 'indovinello', (560, 1000)),
-           'H5': ('I2_H5_a', 'I2_H5_b3', 'taglio', None),
+           'H5': ('I2_H5_a_lento', None, 'taglio', None),
            'H9': ('W', None, 'allarme', None),
            'H10': (f'{BR}/insalata_iter2.mp4', 'I2_H10_b', 'taglio', None),
            'H12': ('I2_H12_a2', 'I2_H12_b', 'taglio', None)},
