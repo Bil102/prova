@@ -39,6 +39,7 @@ def rendi(fr, q, e, sc=3):
         tw = fn.getlength(r); x = {"left": 0, "center": (W - tw) / 2, "right": W - tw}[e.get("allinea", "left")]
         d.text((x, i * lh + (lh - (bb[3] - bb[1])) / 2 - bb[1]), r, font=fn, fill=tuple(int(v) for v in col[::-1]))
     nuovo = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
+    if e.get("sfoca"): nuovo = cv2.GaussianBlur(nuovo, (0, 0), e["sfoca"] * sc)  # per scritte già sfocate nel video
     Mi = cv2.getPerspectiveTransform(R, q); h0, w0 = fr.shape[:2]
     back = cv2.warpPerspective(nuovo, Mi, (w0, h0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     mm = np.zeros((h0, w0), np.uint8); cv2.fillConvexPoly(mm, np.int32(q), 255); mm = cv2.erode(mm, np.ones((3, 3), np.uint8))
