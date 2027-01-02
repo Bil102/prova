@@ -120,8 +120,9 @@ Il copy deve parlare a **tutti**, anche a chi non ha animali; chi li ha si inten
   (con l'accento le pronuncia male; scelto dall'utente dopo prova a confronto).
   Voce idraulico AoQcy…: gli enzimi con gli articoli e senza accenti, "l'amilasi, la proteasi e la lipasi"
   (con "Amilàsi, proteàsi, lipàsi" in elenco le pronunciava male; scelto dall'utente a confronto, R05 W9).
-  "biofilm" si scrive **senza accento**: con "bìofilm" la voce idraulico AoQcy… calca troppo la "b"
-  (R27 W9, segnalato dall'utente).
+  "biofilm": con la voce idraulico AoQcy… si scrive **"biofìlm"** (accento sulla i di film). Senza accento
+  e con "bio film" staccato lo dice in inglese (W13 GB R02, 2/1/2027, scelto dall'utente a confronto);
+  con "bìofilm" calca troppo la "b" (R27 W9).
   Narratrice gfKKsLN1k0oYYN9n2dXX (eleven_v4): "tutto" a fine frase esce "tuto" (R15 W9, 0:23). Meglio
   "tutto quanto" o "tutto" a metà frase; le doppie si controllano misurando la chiusura della consonante
   (doppia giusta circa 120-160 ms a velocità 1.0, sbagliata 55-85 ms).
@@ -199,7 +200,7 @@ Storico completo (23 video, proposte e scelte): `riferimenti/titoli_grafici_stor
 | hoses | tubi |
 | buildup / gunk / sludge | accumulo / sporco / melma |
 | film (di detersivo) | pellicola |
-| biofilm | biofilm |
+| biofilm | biofìlm (per la voce) |
 | protease / lipase / amylase | proteàsi / lipàsi / amilàsi (con accento, per la voce) |
 | musty smell | odore di muffa |
 | wet dog smell | odore di cane bagnato |
