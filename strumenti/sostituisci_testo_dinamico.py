@@ -30,14 +30,19 @@ def rendi(fr, q, e, sc=3):
     b = 2 * sc; scuro[:b] = False; scuro[-b:] = False; scuro[:, :b] = False; scuro[:, -b:] = False
     mk = cv2.dilate(scuro.astype(np.uint8) * 255, np.ones((3, 3), np.uint8), iterations=2 * sc)
     pul = cv2.inpaint(patch, mk, 5, cv2.INPAINT_TELEA)
+    if e.get("riempi"):  # cartello a tinta unita: colore mediano dello sfondo, niente aloni della scritta vecchia
+        pul = cv2.GaussianBlur(cv2.resize(cv2.resize(pul, (4, 3), interpolation=cv2.INTER_AREA), (W, Hh)), (0, 0), 3)
     im = Image.fromarray(cv2.cvtColor(pul, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(im)
     righe = e["righe"]; n = len(righe); fs = int(Hh / n * e.get("scala", 0.72))
+    k = e.get("comprimi", 1.0)  # >1: caratteri stretti e alti (testo disegnato largo k volte, poi ristretto)
+    if k != 1.0: base = im; W0 = W; W = int(W * k); im = Image.new("RGBA", (W, Hh), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     fn = ImageFont.truetype(FONT.format(e.get("peso", 500)), fs)
     while max(fn.getlength(r) for r in righe) > W * 0.98 and fs > 6: fs -= 1; fn = ImageFont.truetype(FONT.format(e.get("peso", 500)), fs)
     lh = Hh / n; bb = fn.getbbox("Ag")
     for i, r in enumerate(righe):
         tw = fn.getlength(r); x = {"left": 0, "center": (W - tw) / 2, "right": W - tw}[e.get("allinea", "left")]
         d.text((x, i * lh + (lh - (bb[3] - bb[1])) / 2 - bb[1]), r, font=fn, fill=tuple(int(v) for v in col[::-1]))
+    if k != 1.0: lay = im.resize((W0, Hh), Image.LANCZOS); base = base.convert("RGBA"); base.alpha_composite(lay); im = base.convert("RGB"); W = W0
     nuovo = cv2.cvtColor(np.array(im), cv2.COLOR_RGB2BGR)
     if e.get("sfoca"): nuovo = cv2.GaussianBlur(nuovo, (0, 0), e["sfoca"] * sc)  # per scritte già sfocate nel video
     Mi = cv2.getPerspectiveTransform(R, q); h0, w0 = fr.shape[:2]
