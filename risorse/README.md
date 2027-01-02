@@ -28,6 +28,7 @@ Scaricarla con `gdown --folder <link>` in una cartella nuova quando serve.
 | `ssstik.io_@passionecasa_….mp4` | 16 s, 576×1024 | bicarbonato versato nel cestello, display di lavatrice in italiano |
 | `cd94d83503e5….MP4` | 3,5 s, 720×1280 | retro di una scatola Calgon 4in1 (inglese), poi polvere versata nel cestello |
 | `scaffale_calgon_euro.mp4` | 2,5 s, 1080×1920 | scaffale del supermercato con Calgon e detergenti, prezzi in euro (da GB R02 W13, 2/1/2027). Da usare per "i detergenti del supermercato" |
+| `negozio_lavatrici_cartello_euro.mp4` | 2,2 s, 720×1280 | negozio di lavatrici, cartello giallo grande €599 (da GB R03 W13). Per "prima di buttare X euro per una lavatrice nuova"; se serve più lunga rallentarla con minterpolate |
 | `copy_A5F2D4EE-….mov` | 2,9 s, 720×900 (4:5) | scatola Calgon Power Tabs (inglese) girata in mano |
 
 Formato: i video 4:5 (720×900) vanno ritagliati/adattati al 9:16 prima dell'uso.
