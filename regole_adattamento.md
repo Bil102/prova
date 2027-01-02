@@ -245,6 +245,7 @@ Storico completo (23 video, proposte e scelte): `riferimenti/titoli_grafici_stor
 | Rick | Marco | "è un nome americano, non va bene" |
 | Tim | Marco | stesso errore ripetuto in passato |
 | Danny | nome italiano da scegliere | in passato lasciato per svista; Jacksonville → Milano |
+| Carol | Carla | W13 GB R04, 58 anni, storia illustrata (approvato 2/1/2027) |
 | Lisa | Lisa | scena a tre donne; nome accettabile anche in italiano |
 
 Per ogni nuovo nome americano: proponi un nome italiano comune e segnalalo all'utente.
