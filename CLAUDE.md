@@ -10,6 +10,8 @@ e l'altro l'utente può intervenire a mano sui file del progetto.
 
 **Preparare in anticipo i video successivi** (20/12/2026, l'utente l'aveva già chiesto): appena arriva una cartella, scaricare e trascrivere subito **tutti** i video (e bozza dell'adattamento), mentre si lavora sul primo; non aspettare di arrivarci.
 
+**Non mandare gli audio (né altri file) appena pronti** (2/1/2027): si preparano in background e si mandano solo quando l'utente li chiede. Messaggi brevi: dire solo cosa serve.
+
 **Drive: mai spostare, cestinare, rinominare o cancellare file se l'utente non lo chiede** (29/12/2026: avevo cestinato le versioni vecchie dopo il caricamento delle nuove; l'utente: "non muovere cose se non te lo chiedo"). Caricare = solo aggiungere i file nuovi; le versioni vecchie restano dove sono (es. in "da correggere").
 
 Divisione del lavoro: Claude gestisce gli step 2–5 (pulizia sottotitoli, trascrizione,
